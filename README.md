@@ -5,7 +5,7 @@ The game lives in [frontend](frontend/README.md). [Backend](backend/README.md) a
 ## Publish from GitHub
 
 1. Push the entire repository to GitHub on the main branch. Review the project notes and original prototype before making the repository public.
-2. Import the repository in Vercel. Set **Root Directory** to **frontend** and select Node.js 24. The checked-in frontend/vercel.json builds the static export in out.
+2. Import the repository in Vercel. Set **Root Directory** to **frontend** and select Node.js 24. Choose the Next.js preset and leave the Output Directory override off.
 3. Keep NEXT_PUBLIC_LIVE_PUZZLES unset. The build uses Vercel's production hostname for link previews. Set SITE_URL to the full public origin including https:// when using a custom domain, then rebuild.
 4. Check the deployed home page, /favicon.ico and /share.png. Test a swipe, reload and resume on the same hostname.
 
@@ -34,7 +34,7 @@ Edit the blueprints in the [atlas](specs/release-01/level-atlas.html), then run 
 
 ## Hosting
 
-On Vercel set Root Directory to `frontend`, build command `npm run build` and static output directory `out`. Use one stable production hostname for saves. Test a preview and inspect its generated static files before publishing. No application backend or environment secrets are required.
+On Vercel set Root Directory to `frontend`, build command `npm run build` and leave Output Directory at the Next.js default. Use one stable production hostname for saves. Test a preview and inspect its generated static files before publishing. No application backend or environment secrets are required.
 
 
 ## Hybrid campaign preview
