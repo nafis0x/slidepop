@@ -1,22 +1,28 @@
 # Release 01 · Make the player open the route
 
-## Compact crossings for Levels 07?30
+## Compact crossings for Levels 01-30
 
-This revision replaces the older difficulty table and branch guarantees for Levels 07?30. Levels 01?06 retain their existing boards. Each later level has ten offline-generated layouts. The first entry for each of 07, 08 and 09 preserves Layout A from the strategy preview. Assignment remains local to the player.
+The December 27 update replaces the older difficulty table. All 30 levels have ten offline-verified layouts. Levels 01 and 02 keep six and eight of their previous layouts respectively. Levels 03-06 now use compact crossings. Levels 07-30 include 237 boards with one fixed obstacle and three unchanged Layout A examples on 07, 08 and 09. Existing verified local assignments retain their original puzzles and hints.
 
 | Level | Shortest first exit in swipes | Minimum other controls guaranteed | Other controls on the shortest example |
 | --- | --- | --- | --- |
-| 07 | 7?8 | 2 | 2 |
-| 08 | 8?10 | 3 | 3 |
-| 09 | 11?13 | 4 | 4 |
-| 10?12 | 10?13 | 3 | 3?4 |
-| 13?18 | 12?16 | 4 | 4?5 |
-| 19?24 | 15?20 | 5 | 5?6 |
-| 25?30 | 18?25 | 6 | 6?7 |
+| 01 | 5-8 | 1 | 1-2 |
+| 02 | 7-9 | 3 | 3-4 |
+| 03 | 8-10 | 3 | 3-4 |
+| 04 | 9-11 | 3 | 3-4 |
+| 05 | 10-12 | 3 | 3-4 |
+| 06 | 10-13 | 3 | 3-4 |
+| 07 | 7-8 | 2 | 2 |
+| 08 | 8-10 | 3 | 3 |
+| 09 | 11-13 | 4 | 4 |
+| 10-12 | 10-13 | 3 | 3-4 |
+| 13-18 | 12-16 | 4 | 4-5 |
+| 19-24 | 15-20 | 5 | 5-6 |
+| 25-30 | 18-25 | 6 | 6-7 |
 
-The first exit includes the outward swipe. Each opening requires cross-direction movement. For Level 08 the example also includes at least two vertical helper swipes. At the positions reached by the winning replay, exit two requires at least two other controls and exits three and four each require at least one. Other routes may produce different later positions.
+The first exit includes the outward swipe. New crossing layouts require cross-direction movement. For Level 08 the example also includes at least two vertical helper swipes. At the positions reached by the winning replay, exit two requires at least two other controls (one on Level 01) and exits three and four each require at least one. Other routes may produce different later positions.
 
-The offline search checks shortest paths and tries every subset small enough to violate the helper floor. It rejects inconclusive searches. The search can ignore locks and axis restrictions, count a layer peel as an exit and treat a linked rectangle as a single piece until its front leaves. These relaxations give lower bounds. The game engine must then reproduce the early swipe counts and win the entire board, including timers. See [level results](sustained-results.md) and [proof records](stage-proofs.json). A helper count does not identify individual mandatory pieces.
+The crossing solver includes fixed walls in both occupancy masks, including exit clearance. The offline search checks shortest paths and tries every subset small enough to violate the helper floor. It rejects inconclusive searches. The search can ignore locks and axis restrictions, count a layer peel as an exit and treat a linked rectangle as a single piece until its front leaves. These relaxations give lower bounds. The game engine must then reproduce the early swipe counts and win the entire board, including timers. See [level results](sustained-results.md) and [proof records](stage-proofs.json). A helper count does not identify individual mandatory pieces.
 
 ## Previous plan · Keep exits three and four engaging
 

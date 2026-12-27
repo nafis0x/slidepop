@@ -4,36 +4,36 @@ Each row covers ten layouts. The first four columns count distinct other control
 
 | Level | Exit 1 | Exit 2 | Exit 3 | Exit 4 | First swipes | Winning swipes | Short opening | Long opening |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1-2 | 1-2 | 1 | 1 | 6-7 | 65-109 | 1-v3-o1n791 | 1-v3-y1u5mz |
-| 2 | 3-4 | 3-4 | 2 | 1-2 | 8-9 | 76-123 | 2-v3-i74zs7 | 2-v3-9eqnfe |
-| 3 | 4 | 3-4 | 2-3 | 2 | 10 | 96-133 | 3-v3-1j7hndn | 3-v3-dyeda |
-| 4 | 3-4 | 3-4 | 3 | 2-3 | 11-13 | 136-262 | 4-v3-10fvgvj | 4-v3-174b7g2 |
-| 5 | 3-4 | 3-4 | 3 | 2 | 12-14 | 108-216 | 5-v3-1w5n0tw | 5-v3-hycmo2 |
-| 6 | 3-4 | 3-4 | 3 | 2 | 13-16 | 108-199 | 6-v3-r6rus3 | 6-v3-gjfupr |
-| 7 | 2 | 2 | 1 | 1 | 7-8 | 56-80 | 7-v3-td8ak | 7-v3-bfdtxu |
-| 8 | 3 | 2 | 1 | 1 | 8-10 | 64-89 | 8-v3-ovuyl1 | 8-v3-1og0kfi |
-| 9 | 4 | 2 | 1 | 1 | 11-13 | 62-89 | 9-v3-39pr2y | 9-v3-gzeams |
-| 10 | 3 | 2 | 1 | 1 | 10-13 | 62-89 | 10-v3-tppccz | 10-v3-489k0l |
-| 11 | 3 | 2 | 1 | 1 | 10-12 | 70-89 | 11-v3-1h794rj | 11-v3-1cnkzxd |
-| 12 | 3 | 2 | 1 | 1 | 10-12 | 74-93 | 12-v3-1yn5fhu | 12-v3-1f48wzs |
-| 13 | 4 | 2 | 1 | 1 | 12-16 | 69-101 | 13-v3-1xg0yzr | 13-v3-8u0hu2 |
-| 14 | 4 | 2 | 1 | 1 | 12-16 | 74-97 | 14-v3-yzofaw | 14-v3-14zmep6 |
-| 15 | 4 | 2 | 1 | 1 | 12-16 | 70-95 | 15-v3-153om2e | 15-v3-66iiio |
-| 16 | 4 | 2 | 1 | 1 | 12-16 | 65-82 | 16-v3-d9dc2c | 16-v3-112gg4a |
-| 17 | 4 | 2 | 1 | 1 | 12-16 | 71-107 | 17-v3-cnelcx | 17-v3-1c2mxtm |
-| 18 | 4 | 2 | 1 | 1 | 12-16 | 69-93 | 18-v3-18xjl2u | 18-v3-1sypghb |
-| 19 | 5 | 2 | 1 | 1 | 15-20 | 80-101 | 19-v3-1trazcv | 19-v3-srirtz |
-| 20 | 5 | 2 | 1 | 1 | 15-19 | 77-109 | 20-v3-lvmhyn | 20-v3-loafo9 |
-| 21 | 5 | 2 | 1 | 1 | 15-18 | 68-127 | 21-v3-1mnkfl4 | 21-v3-dnrj8 |
-| 22 | 5 | 2 | 1 | 1 | 15-20 | 81-115 | 22-v3-132gcip | 22-v3-1mzumh4 |
-| 23 | 5 | 2 | 1 | 1 | 15-20 | 81-117 | 23-v3-1f8x4e | 23-v3-w4gzfa |
-| 24 | 5 | 2 | 1 | 1 | 15-20 | 79-123 | 24-v3-1e8jigb | 24-v3-1v06g76 |
-| 25 | 6 | 2 | 1 | 1 | 18-25 | 78-118 | 25-v3-1s8700n | 25-v3-81vszb |
-| 26 | 6 | 2 | 1 | 1 | 19-25 | 76-104 | 26-v3-139ayuv | 26-v3-1gvj8xi |
-| 27 | 6 | 2 | 1 | 1 | 18-25 | 78-110 | 27-v3-c1s83a | 27-v3-j46k3h |
-| 28 | 6 | 2 | 1 | 1 | 18-25 | 77-101 | 28-v3-1c35k6n | 28-v3-49dsz5 |
-| 29 | 6 | 2 | 1 | 1 | 18-24 | 81-124 | 29-v3-1kxg2fm | 29-v3-hqz6hk |
-| 30 | 6 | 2 | 1 | 1 | 18-25 | 86-117 | 30-v3-1fufa8t | 30-v3-1mt2xqt |
+| 1 | 1-2 | 1-2 | 1 | 1 | 5-8 | 64-88 | 1-v3-rqbiyg | 1-v3-1a368zt |
+| 2 | 3-4 | 3 | 2 | 1-2 | 7-9 | 76-94 | 2-v3-ljxa0 | 2-v3-gg15v |
+| 3 | 3 | 3 | 2 | 2 | 8-10 | 69-100 | 3-v3-1qvjf0i | 3-v3-p74ybj |
+| 4 | 3 | 3 | 3 | 2 | 9-11 | 82-117 | 4-v3-sohoxx | 4-v3-tlcv08 |
+| 5 | 3 | 3 | 3 | 2 | 10-11 | 76-113 | 5-v3-ir8uy | 5-v3-1htdffa |
+| 6 | 3 | 3 | 3 | 2 | 10-13 | 78-97 | 6-v3-80fzbb | 6-v3-1h7tnsu |
+| 7 | 2 | 2 | 1 | 1 | 7-8 | 65-80 | 7-v3-1tx0co1 | 7-v3-ktsn6w |
+| 8 | 3 | 2 | 1 | 1 | 8-10 | 71-104 | 8-v3-xri340 | 8-v3-zh4twv |
+| 9 | 4 | 2 | 1 | 1 | 11-13 | 68-88 | 9-v3-1ieqo4b | 9-v3-114hcmh |
+| 10 | 3 | 2 | 1 | 1 | 10-12 | 68-113 | 10-v3-1nesith | 10-v3-ivzys3 |
+| 11 | 3 | 2 | 1 | 1 | 10-13 | 72-107 | 11-v3-q7lmvt | 11-v3-lu0geh |
+| 12 | 3 | 2 | 1 | 1 | 10-12 | 78-104 | 12-v3-3j0ynp | 12-v3-1pdl5q9 |
+| 13 | 4 | 2 | 1 | 1 | 12-16 | 73-106 | 13-v3-rii4f0 | 13-v3-1fwoboi |
+| 14 | 4 | 2 | 1 | 1 | 12-16 | 79-104 | 14-v3-1wlnc2z | 14-v3-jumjl3 |
+| 15 | 4 | 2 | 1 | 1 | 12-16 | 70-118 | 15-v3-v6ogqj | 15-v3-6bi6ir |
+| 16 | 4 | 2 | 1 | 1 | 12-16 | 73-116 | 16-v3-1i89wpf | 16-v3-14qn4w0 |
+| 17 | 4 | 2 | 1 | 1 | 12-16 | 79-95 | 17-v3-jvlxm6 | 17-v3-ugdrpd |
+| 18 | 4 | 2 | 1 | 1 | 12-15 | 72-108 | 18-v3-s4z0rr | 18-v3-1e75i6r |
+| 19 | 5 | 2 | 1 | 1 | 15-20 | 78-102 | 19-v3-1pw7sw | 19-v3-1k0u1vu |
+| 20 | 5 | 2 | 1 | 1 | 16-20 | 77-132 | 20-v3-e2sec5 | 20-v3-1ph7nmr |
+| 21 | 5 | 2 | 1 | 1 | 16-20 | 80-119 | 21-v3-1tiqhb9 | 21-v3-18fy84o |
+| 22 | 5 | 2 | 1 | 1 | 15-20 | 78-122 | 22-v3-562lsc | 22-v3-1tkhoxn |
+| 23 | 5 | 2 | 1 | 1 | 15-20 | 66-99 | 23-v3-1bym9b3 | 23-v3-bqg90y |
+| 24 | 5 | 2 | 1 | 1 | 15-20 | 87-123 | 24-v3-n2z4sk | 24-v3-to0kh9 |
+| 25 | 6 | 2 | 1 | 1 | 18-25 | 74-118 | 25-v3-kxacbh | 25-v3-zlczoy |
+| 26 | 6 | 2 | 1 | 1 | 18-25 | 86-132 | 26-v3-1q38jmi | 26-v3-1t7lsvr |
+| 27 | 6 | 2 | 1 | 1 | 18-23 | 82-112 | 27-v3-1yqclla | 27-v3-j2veyb |
+| 28 | 6 | 2 | 1 | 1 | 18-25 | 79-118 | 28-v3-1emum34 | 28-v3-20h7pn |
+| 29 | 6 | 2 | 1 | 1 | 18-25 | 86-127 | 29-v3-1hf6isw | 29-v3-1ycceut |
+| 30 | 6 | 2 | 1 | 1 | 18-25 | 91-123 | 30-v3-1of7y8h | 30-v3-1szhti |
 
 ## Recoverable parking mistakes
 
@@ -41,33 +41,33 @@ Replay the given number of swipes in the atlas. Each example uses the piece lett
 
 | Layout | Next exit | After swipe | Detour |
 |---|---|---|---|
-| 1-v3-o1n791 | 3 | 17 | BL blocks DR. Recover with BR |
-| 2-v3-i74zs7 | 3 | 29 | BD blocks CU. Recover with BU |
-| 3-v3-1j7hndn | 3 | 35 | EU blocks DD. Recover with ED |
-| 4-v3-10fvgvj | 3 | 41 | GU blocks FD. Recover with GD |
-| 5-v3-1w5n0tw | 3 | 36 | FU blocks ED. Recover with FD |
-| 6-v3-r6rus3 | 3 | 40 | BD blocks CU. Recover with BU |
-| 7-v3-td8ak | 3 | 26 | ER blocks AU. Recover with EL |
-| 8-v3-ovuyl1 | 3 | 14 | HD blocks EU. Recover with HU |
-| 9-v3-39pr2y | 3 | 20 | CL blocks AD. Recover with CR |
-| 10-v3-tppccz | 3 | 23 | BU blocks FD. Recover with BD |
-| 11-v3-1h794rj | 3 | 24 | BL blocks CU. Recover with BR |
-| 12-v3-1yn5fhu | 3 | 23 | CU blocks BR. Recover with CD |
-| 13-v3-1xg0yzr | 3 | 27 | GL blocks EU. Recover with GR |
-| 14-v3-yzofaw | 3 | 23 | ED blocks CL. Recover with EU |
-| 15-v3-153om2e | 3 | 24 | CU blocks EL. Recover with CD |
-| 16-v3-d9dc2c | 3 | 25 | GU blocks CL. Recover with GD |
-| 17-v3-cnelcx | 3 | 19 | FU blocks BD. Recover with FD |
-| 18-v3-18xjl2u | 3 | 28 | EL blocks GD. Recover with ER |
-| 19-v3-1trazcv | 3 | 35 | ED blocks BU. Recover with EU |
-| 20-v3-lvmhyn | 3 | 25 | AU blocks BR. Recover with AD |
-| 21-v3-1mnkfl4 | 3 | 25 | CL blocks FD. Recover with CR |
-| 22-v3-132gcip | 3 | 28 | DL blocks BU. Recover with DR |
-| 23-v3-1f8x4e | 3 | 26 | BD blocks FL. Recover with BU |
-| 24-v3-1e8jigb | 3 | 32 | CR blocks AD. Recover with CL |
-| 25-v3-1s8700n | 3 | 30 | AD blocks BR. Recover with AU |
-| 26-v3-139ayuv | 3 | 28 | JD blocks DU. Recover with JU |
-| 27-v3-c1s83a | 3 | 29 | DU blocks CD. Recover with DD |
-| 28-v3-1c35k6n | 3 | 30 | DU blocks AR. Recover with DD |
-| 29-v3-1kxg2fm | 3 | 29 | AU blocks BL. Recover with AD |
-| 30-v3-1fufa8t | 3 | 30 | BU blocks EL. Recover with BD |
+| 1-v3-rqbiyg | 3 | 19 | AR blocks EL. Recover with AL |
+| 2-v3-ljxa0 | 3 | 22 | EU blocks AR. Recover with ED |
+| 3-v3-1qvjf0i | 3 | 22 | AL blocks HU. Recover with AR |
+| 4-v3-sohoxx | 3 | 20 | BD blocks CU. Recover with BU |
+| 5-v3-ir8uy | 3 | 24 | JU blocks HL. Recover with JD |
+| 6-v3-80fzbb | 3 | 21 | GU blocks ED. Recover with GD |
+| 7-v3-1tx0co1 | 3 | 15 | IL blocks AR. Recover with IR |
+| 8-v3-xri340 | 3 | 18 | FL blocks BR. Recover with FR |
+| 9-v3-1ieqo4b | 3 | 22 | IL blocks AD. Recover with IR |
+| 10-v3-1nesith | 3 | 19 | GD blocks DL. Recover with GU |
+| 11-v3-q7lmvt | 3 | 28 | ER blocks AU. Recover with EL |
+| 12-v3-3j0ynp | 3 | 19 | DD blocks BU. Recover with DU |
+| 13-v3-rii4f0 | 3 | 23 | CL blocks EU. Recover with CR |
+| 14-v3-1wlnc2z | 3 | 21 | DD blocks AR. Recover with DU |
+| 15-v3-v6ogqj | 3 | 24 | CU blocks EL. Recover with CD |
+| 16-v3-1i89wpf | 3 | 28 | AL blocks DD. Recover with AR |
+| 17-v3-jvlxm6 | 3 | 21 | CU blocks BD. Recover with CD |
+| 18-v3-s4z0rr | 3 | 23 | ER blocks HL. Recover with EL |
+| 19-v3-1pw7sw | 3 | 28 | AD blocks BR. Recover with AU |
+| 20-v3-e2sec5 | 3 | 27 | DD blocks BL. Recover with DU |
+| 21-v3-1tiqhb9 | 3 | 47 | FD blocks BL. Recover with FU |
+| 22-v3-562lsc | 3 | 28 | GL blocks BR. Recover with GR |
+| 23-v3-1bym9b3 | 3 | 25 | ID blocks BR. Recover with IU |
+| 24-v3-n2z4sk | 3 | 24 | JR blocks HD. Recover with JL |
+| 25-v3-kxacbh | 3 | 30 | AD blocks BR. Recover with AU |
+| 26-v3-1q38jmi | 3 | 41 | AD blocks CL. Recover with AU |
+| 27-v3-1yqclla | 3 | 25 | ED blocks CR. Recover with EU |
+| 28-v3-1emum34 | 3 | 34 | BD blocks AU. Recover with BU |
+| 29-v3-1hf6isw | 3 | 28 | ER blocks BD. Recover with EL |
+| 30-v3-1of7y8h | 3 | 40 | HU blocks GL. Recover with HD |

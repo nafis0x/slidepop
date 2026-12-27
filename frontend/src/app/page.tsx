@@ -22,17 +22,19 @@ const iconPaths = {
   undo: "M9 5 3 11l6 6M3 11h11q7 0 7 8",
   restart: "M4 4v6h6 M4 10a8.5 8.5 0 1 1 1 7",
   grid: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
+  hint: "M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7zM9 8q0-2 2-3",
   book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
   sound: "M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 5q6 7 0 14",
   muted: "M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5",
   settings:
-    "M4 7h4m4 0h8M4 17h8m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M16 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+    "M10 2h4l.6 2.5 2 .9 2.3-1.1 2 3.4L19 9.5v5l1.9 1.8-2 3.4-2.3-1.1-2 .9L14 22h-4l-.6-2.5-2-.9-2.3 1.1-2-3.4L5 14.5v-5L3.1 7.7l2-3.4 2.3 1.1 2-.9zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   close: "M6 6l12 12M6 18 18 6",
   star: "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z",
 };
 function Icon({ name }: { name: keyof typeof iconPaths }) {
   return (
     <svg
+      className={"glyph glyph-" + name}
       width="21"
       height="21"
       viewBox="0 0 24 24"
@@ -104,6 +106,7 @@ export default function Home() {
     [memory, setMemory] = useState(false);
   const [ready, setReady] = useState(false),
     [loaded, setLoaded] = useState(false),
+    [painted, setPainted] = useState(false),
     [elapsed, setElapsed] = useState(0);
   const clock = useRef(0),
     paused = useRef(0),
@@ -333,7 +336,9 @@ export default function Home() {
   function hint() {
     stopPreparing.current();
     worker.current?.terminate();
-    const w = new Worker(new URL("../workers/hints.worker.ts", import.meta.url));
+    const w = new Worker(
+      new URL("../workers/hints.worker.ts", import.meta.url),
+    );
     worker.current = w;
     setFeedback("Looking for a route…");
     w.onerror = () => {
@@ -526,7 +531,7 @@ export default function Home() {
         </nav>
       </header>
       <main>
-        <section>
+        <section className={!teaching && index === 0 ? "opening" : undefined}>
           <div className="eyebrow">
             {teaching
               ? "Lesson " +
@@ -579,12 +584,13 @@ export default function Home() {
         </section>
         <div className="tray">
           <BoardView
+            onReady={setPainted}
             level={board}
             pieces={pieces}
             hint={teaching ? undefined : suggestion?.move}
             clearHint={clearSuggestion}
             move={move}
-            disabled={!!menu || !!result || ready || demo}
+            disabled={!painted || !!menu || !!result || ready || demo}
             quiet={profile.quiet}
           />
           {pointer && (
@@ -636,7 +642,12 @@ export default function Home() {
                 <Icon name="undo" />
                 Undo
               </button>
-              {!timed && <button onClick={hint}>Hint</button>}
+              {!timed && (
+                <button onClick={hint}>
+                  <Icon name="hint" />
+                  Hint
+                </button>
+              )}
               <button className="primary" onClick={restart}>
                 <Icon name="restart" />
                 Restart
@@ -801,6 +812,7 @@ export default function Home() {
           </p>
           <button
             className="primary"
+            disabled={!painted}
             onClick={() => {
               audioReady();
               clock.current = performance.now();

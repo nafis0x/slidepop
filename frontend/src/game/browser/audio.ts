@@ -1,3 +1,6 @@
+// Keep the soft attack and leave headroom for overlapping cues.
+const motionGain = 10 ** (3 / 20),
+  rewardGain = 10 ** (2 / 20);
 let sound = true,
   audio: AudioContext;
 export function mute(value: boolean) {
@@ -39,7 +42,7 @@ export function slideSound(kind: string = "slide") {
   filter.frequency.setValueAtTime(start, t);
   filter.frequency.exponentialRampToValueAtTime(end, t + length);
   amp.gain.setValueAtTime(0, t);
-  amp.gain.linearRampToValueAtTime(volume, t + 0.035);
+  amp.gain.linearRampToValueAtTime(volume * motionGain, t + 0.035);
   amp.gain.exponentialRampToValueAtTime(0.0001, t + length);
   src.connect(filter).connect(amp).connect(audio.destination);
   src.start(t, Math.random() * 0.05, length);
@@ -55,8 +58,8 @@ export function matchSound() {
   osc.frequency.exponentialRampToValueAtTime(494, t + 0.105);
   osc.frequency.exponentialRampToValueAtTime(523.25, t + 0.16);
   amp.gain.setValueAtTime(0, t);
-  amp.gain.linearRampToValueAtTime(0.036, t + 0.04);
-  amp.gain.linearRampToValueAtTime(0.028, t + 0.13);
+  amp.gain.linearRampToValueAtTime(0.036 * rewardGain, t + 0.04);
+  amp.gain.linearRampToValueAtTime(0.028 * rewardGain, t + 0.13);
   amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
   osc.connect(amp).connect(audio.destination);
   osc.start(t);
@@ -72,7 +75,7 @@ export function victorySound() {
     osc.type = "sine";
     osc.frequency.value = f;
     amp.gain.setValueAtTime(0, at);
-    amp.gain.linearRampToValueAtTime(0.042, at + 0.04);
+    amp.gain.linearRampToValueAtTime(0.042 * rewardGain, at + 0.04);
     amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.52);
     osc.connect(amp).connect(audio.destination);
     osc.start(at);

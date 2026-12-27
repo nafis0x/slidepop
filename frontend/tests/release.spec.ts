@@ -8,6 +8,7 @@ test("resume across reload and tutorial, then win and advance", async ({
   await page.getByText("Skip and play").click();
   const el = (id: string) => page.locator("[data-piece=" + id + "]").first();
   const route = await selectedRoute(page);
+  await expect(el(route[0].id)).toBeEnabled();
   for (const m of route.slice(0, 2))
     await el(m.id).press(
       "Arrow" +

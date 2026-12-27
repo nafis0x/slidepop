@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Board, Move, Piece, legal, dirs, play } from "../engine";
 import { contour, paint, Preview } from "./paint";
 import { audioReady, slideSound } from "./audio";
 type Props = {
+  onReady: (value: boolean) => void;
   hint?: Move;
   clearHint: () => void;
   level: Board;
@@ -12,7 +13,17 @@ type Props = {
   disabled: boolean;
   quiet: boolean;
 };
-type Drag = { pointer: number; id: string; x: number; y: number; move?: Move };
+type Drag = {
+  pointer: number;
+  id: string;
+  x: number;
+  y: number;
+  unit: number;
+  limits: Map<string, ReturnType<typeof legal>>;
+  frame?: number;
+  preview?: Preview;
+  move?: Move;
+};
 function HintOverlay({
   level,
   pieces,
@@ -86,6 +97,7 @@ function HintOverlay({
   );
 }
 export function BoardView({
+  onReady,
   level,
   pieces,
   move,
@@ -100,6 +112,11 @@ export function BoardView({
   const [selected, setSelected] = useState("");
   const [error, setError] = useState(false);
   const latest = useRef({ level, pieces });
+  function cancelGesture() {
+    const current = drag.current;
+    if (current?.frame !== undefined) cancelAnimationFrame(current.frame);
+    drag.current = null;
+  }
   function commit(m: Move) {
     const step = play(level, pieces, m);
     const piece = pieces.find((q) => q.id === step?.exit);
@@ -136,16 +153,16 @@ export function BoardView({
     }
     move(m);
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = { level, pieces };
-    drag.current = null;
+    cancelGesture();
     render.current();
   }, [level, pieces, disabled]);
   useEffect(() => {
     let dead = false,
       game: import("phaser").Game | undefined;
     const stop = () => {
-      drag.current = null;
+      cancelGesture();
       render.current();
     };
     window.addEventListener("resize", stop);
@@ -173,8 +190,9 @@ export function BoardView({
                 tex.refresh();
               };
               render.current();
+              onReady(true);
               document.fonts.ready.then(() => {
-                if (!dead) render.current();
+                if (!dead) render.current(drag.current?.preview);
               });
             },
           },
@@ -182,48 +200,68 @@ export function BoardView({
       })
       .catch(() => setError(true));
     return () => {
+      cancelGesture();
       dead = true;
       game?.destroy(true);
       render.current = () => {};
       window.removeEventListener("resize", stop);
       window.removeEventListener("blur", stop);
     };
-  }, []);
-  function track(e: React.PointerEvent) {
+  }, [onReady]);
+  function track(e: React.PointerEvent, release = false) {
     const t = drag.current;
     if (!t || e.pointerId !== t.pointer || disabled) return;
-    const unit = host.current!.clientWidth / (level.N + 1.16),
+    const unit = t.unit,
       x = e.clientX - t.x,
       y = e.clientY - t.y;
     const d =
       Math.abs(x) > Math.abs(y) ? (x > 0 ? "R" : "L") : y > 0 ? "D" : "U";
     const distance = Math.max(Math.abs(x), Math.abs(y));
     const threshold = Math.max(8, Math.min(16, unit * 0.27));
-    const cap = legal(level, pieces, t.id, d);
+    const cap = t.limits.get(d) ?? legal(level, pieces, t.id, d);
+    t.limits.set(d, cap);
     const n = cap.n > 0 && distance >= threshold ? 1 : 0;
     const travel = Math.min(distance / unit, 1, cap.n - (cap.exit ? 0.46 : 0));
-    if (n && n !== t.move?.n) slideSound("drag");
+    if (!release && n && n !== t.move?.n) slideSound("drag");
     t.move = { id: t.id, d, n };
-    render.current({
+    if (release) return;
+    t.preview = {
       id: t.id,
       x: dirs[d][0] * travel,
       y: dirs[d][1] * travel,
-    });
+    };
+    if (t.frame === undefined)
+      t.frame = requestAnimationFrame(() => {
+        t.frame = undefined;
+        if (drag.current === t) render.current(t.preview);
+      });
   }
   function release(e: React.PointerEvent) {
     if (drag.current?.pointer !== e.pointerId) return;
-    track(e);
+    track(e, true);
     const m = drag.current.move;
-    drag.current = null;
-    render.current();
+    cancelGesture();
     if (m && m.n && !disabled) commit(m);
+    else render.current();
   }
   function start(e: React.PointerEvent, id: string) {
     if (disabled || !e.isPrimary || e.button !== 0 || drag.current) return;
     audioReady();
     clearHint();
-    drag.current = { id, pointer: e.pointerId, x: e.clientX, y: e.clientY };
+    drag.current = {
+      id,
+      unit: host.current!.clientWidth / (level.N + 1.16),
+      limits: new Map(),
+      pointer: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+    };
     e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function cancelPointer(e: React.PointerEvent) {
+    if (e.pointerId !== drag.current?.pointer) return;
+    cancelGesture();
+    render.current();
   }
   const pct = (n: number) => (100 * n) / (level.N + 1.16) + "%";
   return (
@@ -231,12 +269,10 @@ export function BoardView({
       className="frame"
       role="group"
       aria-label="Puzzle board"
-      onPointerMove={track}
+      onPointerMove={(e) => track(e)}
       onPointerUp={release}
-      onPointerCancel={() => {
-        drag.current = null;
-        render.current();
-      }}
+      onPointerCancel={cancelPointer}
+      onLostPointerCapture={cancelPointer}
     >
       <div ref={host} className="surface" aria-hidden />
       {hint && !disabled && (

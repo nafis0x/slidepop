@@ -26,6 +26,7 @@ test("fresh profile plays the assigned campaign with fallback available", async 
     }
     if (L >= 25) await page.getByText("Start timer").click();
     expect(routes[id], id).toBeTruthy();
+    await expect(page.locator("[data-piece]").first()).toBeEnabled();
     await page.evaluate(async (moves) => {
       for (const m of moves) {
         const el = document.querySelector('[data-piece="' + m.id + '"]');

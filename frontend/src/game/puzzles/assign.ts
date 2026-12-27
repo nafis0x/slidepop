@@ -1,3 +1,4 @@
+import previous from "./previous.json";
 import manifest from "./manifest.json";
 import type { Profile } from "../../storage/save";
 import { compatible, type Layout } from "./model";
@@ -16,7 +17,9 @@ export function prepare(
       current &&
       (!compatible(current, i + 1) ||
         (current.source === "pool" &&
-          !(manifest as Record<string, string[]>)[i + 1].includes(current.id)))
+          ![manifest, previous].some((pool) =>
+            (pool as Record<string, string[]>)[i + 1]?.includes(current.id),
+          )))
     ) {
       delete layouts[i];
       delete swipeBest[i];

@@ -103,3 +103,21 @@ it.each([1, 2])(
     expect(result.best).toEqual({ 0: 50, 6: 80 });
   },
 );
+
+import previous from "./fixtures/previous-board.json";
+it("retains a verified pre-wall assignment, active run and personal best", () => {
+  const result = prepare(
+    {
+      ...empty,
+      last: 3,
+      layouts: { 3: previous as import("../src/game/puzzles/model").Layout },
+      run: { level: 3, layoutId: previous.id, revision: 3, moves: [] },
+      recordIds: { 3: previous.id },
+      swipeBest: { 3: 147 },
+    },
+    11,
+  );
+  expect(result.layouts![3].id).toBe(previous.id);
+  expect(result.run?.layoutId).toBe(previous.id);
+  expect(result.swipeBest![3]).toBe(147);
+});

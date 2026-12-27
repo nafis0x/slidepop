@@ -5,8 +5,8 @@ import type { Move } from "../src/game/engine";
 const pooled: Record<string, Move[]> = JSON.parse(
   readFileSync("tests/fixtures/pool-routes.json", "utf8"),
 );
-import routes from "./routes.json";
-import levels from "../src/game/levels.json";
+import starters from "../src/game/puzzles/starters.json";
+
 import { dirs } from "../src/game/engine";
 test("complete the campaign by dragging from level one to thirty", async ({
   page,
@@ -15,12 +15,12 @@ test("complete the campaign by dragging from level one to thirty", async ({
   await reference(page);
   await page.getByText("Skip and play").click();
   await page.waitForSelector("canvas");
-  for (const [i, steps] of routes.entries()) {
-    const l = levels[i];
+  for (let i = 0; i < 30; i++) {
+    const l = starters.find((t) => t.board.L === i + 1)!.board;
     await expect(page.locator("h1")).toHaveText(l.title);
     if ("limit" in l) await page.getByText("Start timer").click();
     const id = await page.locator("h1").getAttribute("data-layout");
-    for (const m of (id && pooled[id]) || steps) {
+    for (const m of pooled[id!]) {
       const q = page.locator("[data-piece=" + m.id + "]").first();
       const box = await q.boundingBox();
       if (!box) throw Error("Missing " + m.id + " at level " + l.L);

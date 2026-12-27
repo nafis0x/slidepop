@@ -1,5 +1,6 @@
 import { verify, lowerBound, collect } from "./catalog";
-import { writeFileSync, mkdirSync } from "node:fs";
+import previous from "../src/game/puzzles/previous.json";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import type { Move } from "../src/game/engine";
 import { layout, type Layout } from "../src/game/puzzles/model";
 import { play, remaining } from "../src/game/engine";
@@ -69,18 +70,28 @@ export function buildPools(numbers: number[], count: number, seed: number) {
     const compact = (path: Move[]) => path.map((m) => m.id + m.d).join("");
     if (L < 25)
       staged["public/puzzles/hints-" + L + ".json"] = JSON.stringify(
-        Object.fromEntries([...pool.map((p) => [p.id, compact(paths[p.id])])]),
+        Object.fromEntries([
+          ...Object.entries(
+            JSON.parse(
+              readFileSync("public/puzzles/hints-" + L + ".json", "utf8"),
+            ),
+          ).filter(([id]) =>
+            (previous as Record<string, string[]>)[L].includes(id),
+          ),
+          ...pool.map((p) => [p.id, compact(paths[p.id])]),
+        ]),
       );
     atlas[L] = variants;
     manifest[L] = pool.map((p) => p.id);
     starters.push(...(L === 1 ? pool : pool.slice(0, 1)));
-    if (L > 1 && L <= 4)
+    // The optional worker requires its own verified track template.
+    if (L === 2)
       staged["public/puzzles/template-" + L + ".json"] = JSON.stringify(
         candidates[2],
       );
     staged["public/puzzles/" + L + ".json"] = JSON.stringify(pool);
   }
-  const pilot = numbers.length < 30;
+  const pilot = numbers.length < 30 || process.env.STAGE_CATALOG === "1";
   const reports = pilot ? "pilot/" : "../";
   const prefix = pilot ? "pilot/" : "";
   mkdirSync(prefix + "public/puzzles", { recursive: true });

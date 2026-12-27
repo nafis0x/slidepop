@@ -19,12 +19,13 @@ function finishLayer(board, pieces, id, play) {
   }
 }
 
-export function campaign(base, seed, play) {
+export function campaign(base, seed, play, wall = -1) {
   const L = base.L,
-    board = build(L, seed),
-    result = board && solve(board);
+    board = build(L, seed);
+  if (board && wall >= 0) board.walls = [wall];
+  const result = board && solve(board);
   if (!result) return;
-  if (L <= 9) return { board, seed, ...result };
+  if (L >= 7 && L <= 9) return { board, seed, ...result };
   const { P, gates } = board,
     { route, proof } = result;
   board.title = base.title;
@@ -33,17 +34,20 @@ export function campaign(base, seed, play) {
   const exits = proof.map(([n]) => route[(offset += n) - 1]);
   const piece = (id) => P.find((p) => p.id === id);
   const keys = count("key");
-  for (const m of exits.slice(0, keys)) piece(m.id).key = true;
-  const early = route.slice(0, route.indexOf(exits[keys - 1]) + 1);
-  const lock = P.find(
-    (p) => !p.ice && !p.rock && !early.some((m) => m.id === p.id),
-  );
-  if (!lock) return;
-  lock.lock = keys;
-  if (count("axis")) {
+  if (keys) {
+    for (const m of exits.slice(0, keys)) piece(m.id).key = true;
+    const early = route.slice(0, route.indexOf(exits[keys - 1]) + 1);
+    const lock = P.find(
+      (p) => !p.ice && !p.rock && !early.some((m) => m.id === p.id),
+    );
+    if (!lock) return;
+    lock.lock = keys;
+  }
+  if ([3, 4, 5, 11].includes(L)) {
     const axis = (d) => ("RL".includes(d) ? "H" : "V");
     const p = P.find(
       (p) =>
+        !p.rock &&
         new Set(route.filter((m) => m.id === p.id).map((m) => axis(m.d)))
           .size === 1,
     );
@@ -52,6 +56,7 @@ export function campaign(base, seed, play) {
   }
   // Split a rectangle perpendicular to its exit. Both halves move as one
   // until the front leaves. The rear then follows through the same gate.
+  if (L < 7) return { board, seed, route, proof };
   if (count("link")) {
     const m = exits
       .slice(4)
@@ -119,7 +124,7 @@ export function campaign(base, seed, play) {
   }
   if (base.limit) {
     board.limit = base.limit;
-    lock.bomb = base.P.find((p) => p.bomb).bomb;
+    P.find((p) => p.lock).bomb = base.P.find((p) => p.bomb).bomb;
   }
   return { board, seed, route, proof };
 }

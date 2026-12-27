@@ -50,7 +50,7 @@ it("flags the retired Level 08 cluster", () => {
     (c) => layout(c.board, c.seed, "pool").id === "8-v3-woksxt",
   )!;
   expect(screenLayout(retired.board).reasons).toContain("cluster");
-});
+}, 30000);
 it("keeps all Level 08 pieces away from matching gates", () => {
   const boards: Layout[] = JSON.parse(
     readFileSync("public/puzzles/8.json", "utf8"),

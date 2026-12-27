@@ -120,7 +120,6 @@ main {
   min-height: 100svh;
   padding: 14px 0 22px;
 }
-main:has(.intro),
 main:has(.time) {
   --size: min(92vw, clamp(275px, calc(100svh - 331px), 625px));
 }
@@ -446,7 +445,6 @@ dialog > button {
     min-height: calc(100svh - 59px);
     --size: min(92vw, clamp(270px, calc(100svh - 338px), 580px));
   }
-  main:has(.intro),
   main:has(.time) {
     --size: min(92vw, clamp(270px, calc(100svh - 383px), 560px));
   }
@@ -469,8 +467,8 @@ dialog > button {
     border-radius: 4px;
   }
   nav button {
-    min-width: 40px;
-    min-height: 42px;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 @media (max-width: 520px) {
@@ -534,5 +532,113 @@ dialog > button {
   }
   .intro {
     margin-top: 2px;
+  }
+}
+
+/* Keep the opening title, objective and invitation in a stable footprint.
+   After Skip, distribute the invitation space around the objective. */
+.opening {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.opening:not(:has(.intro)) {
+  padding-block: 21px;
+}
+.glyph {
+  flex-shrink: 0;
+  transition: transform 100ms ease-out;
+}
+.glyph-hint {
+  fill: #ffda54;
+  stroke: #63401a;
+}
+.glyph-grid {
+  fill: #bcb2ff;
+  stroke: #46349c;
+}
+.glyph-book {
+  fill: #8ff0d5;
+  stroke: #175d58;
+}
+.glyph-sound {
+  fill: #ffbf86;
+  stroke: #903f1c;
+}
+.glyph-settings {
+  fill: #d6d4fc;
+  stroke: #40376a;
+  fill-rule: evenodd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:active .glyph {
+    transform: scale(0.91);
+  }
+  .quiet button:enabled:active .glyph {
+    transform: none;
+  }
+}
+@media (max-width: 950px) {
+  main {
+    --available: calc(
+      100vw - 18px - env(safe-area-inset-left) - env(safe-area-inset-right)
+    );
+    --size: min(var(--available), clamp(270px, 100svh - 321px, 580px));
+    padding-block: 8px max(10px, env(safe-area-inset-bottom));
+  }
+  main:has(.time) {
+    --size: min(var(--available), clamp(248px, 100svh - 344px, 560px));
+  }
+  nav button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  nav .glyph,
+  .actions .glyph {
+    width: 24px;
+    height: 24px;
+  }
+  .actions button {
+    gap: 5px;
+  }
+}
+@media (max-width: 370px) {
+  .actions button {
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  .actions .glyph {
+    width: 22px;
+    height: 22px;
+  }
+  header {
+    width: calc(100% - 14px);
+  }
+}
+@media (max-height: 690px) and (max-width: 950px) {
+  main {
+    padding-block: 4px 8px;
+  }
+  .opening:not(:has(.intro)) {
+    padding-block: 17px;
+  }
+  .intro {
+    margin-top: 2px;
+  }
+}
+@media (min-width: 951px) {
+  main:has(.opening) {
+    padding-block: 4px 10px;
+  }
+  main:has(.opening) .stats {
+    margin-block: 17px 10px;
+  }
+  .opening {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 370px) and (max-height: 590px) {
+  section {
+    margin-bottom: 5px;
   }
 }
