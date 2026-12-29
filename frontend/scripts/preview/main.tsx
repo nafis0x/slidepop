@@ -1,7 +1,9 @@
 ﻿import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { describeExit, describeResult } from "../../src/game/mastery";
 import { BoardView } from "../../src/game/browser/BoardView";
 import { play, remaining, type Move } from "../../src/game/engine";
+import { warmup } from "./warmup";
 import type { Candidate } from "../../src/game/puzzles/verify";
 import "../../src/app/style.css";
 import "./preview.css";
@@ -11,27 +13,48 @@ function Game({
   entries,
   index,
   select,
+  best,
+  record,
 }: {
   entries: Entry[];
   index: number;
   select: (i: number) => void;
+  best?: number;
+  record: (score: number) => void;
 }) {
-  const { board, route, seed, name } = entries[index];
+  const practice = index === entries.length;
+  const { board, route, name } = practice ? warmup : entries[index];
+  const [ready, setReady] = useState(false);
+  const [assisted, setAssisted] = useState(false);
+  const [summary, setSummary] = useState("");
+  const [detail, setDetail] = useState("");
   const [history, setHistory] = useState([board.P]),
     [running, run] = useState(false),
     [step, setStep] = useState(-1);
   const pieces = history.at(-1)!,
     left = remaining(pieces);
   function reset() {
+    setAssisted(false);
+    setDetail("");
+    setSummary("");
     run(false);
     setStep(-1);
     setHistory([board.P]);
   }
   function move(m: Move) {
-    setHistory((h) => {
-      const next = play(board, h.at(-1)!, m);
-      return next ? [...h, next.pieces] : h;
-    });
+    const next = play(board, pieces, m);
+    if (!next) return;
+    setHistory([...history, next.pieces]);
+    setDetail(
+      next.exit ? describeExit(pieces, next.pieces, remaining(board.P)) : "",
+    );
+    if (!remaining(next.pieces)) {
+      if (assisted) setSummary("Replay complete");
+      else {
+        setSummary(describeResult(history.length, best));
+        if (best === undefined || history.length < best) record(history.length);
+      }
+    }
   }
   useEffect(() => {
     if (!running || step < 0) return;
@@ -48,7 +71,9 @@ function Game({
   return (
     <main>
       <section>
-        <div className="eyebrow">Strategy preview · Level 0{board.L}</div>
+        <div className="eyebrow">
+          Strategy preview · {practice ? "Warm-up" : "Level 0" + board.L}
+        </div>
         <h1>{name}</h1>
         <nav aria-label="Choose a pilot level">
           {[7, 8, 9].map((l, i) => (
@@ -62,9 +87,14 @@ function Game({
           ))}
           <select
             aria-label="Layout"
-            value={index % 3}
+            value={practice ? "warmup" : index % 3}
             onChange={(e) =>
-              select(index - (index % 3) + Number(e.target.value))
+              select(
+                e.target.value === "warmup"
+                  ? entries.length
+                  : (practice ? 0 : index - (index % 3)) +
+                      Number(e.target.value),
+              )
             }
           >
             {["A", "B", "C"].map((v, i) => (
@@ -72,6 +102,7 @@ function Game({
                 Layout {v}
               </option>
             ))}
+            <option value="warmup">Warm-up</option>
           </select>
         </nav>
       </section>
@@ -79,7 +110,8 @@ function Game({
         <BoardView
           level={board}
           pieces={pieces}
-          disabled={running || !left}
+          onReady={setReady}
+          disabled={!ready || running || !left}
           clearHint={() => {}}
           quiet={false}
           move={(m) => {
@@ -93,16 +125,24 @@ function Game({
           <>
             {" "}
             <strong>{history.length - 1}</strong> moves ·{" "}
-            <strong>{left}</strong> left
+            {detail || (
+              <span>
+                <strong>{left}</strong> left
+              </span>
+            )}
           </>
         ) : (
-          <strong>Level complete!</strong>
+          <span>
+            {!assisted && "Level complete! "}
+            {summary}
+          </span>
         )}
       </div>
       <div className="actions">
         <button
           disabled={running || history.length < 2}
           onClick={() => {
+            setDetail("");
             setHistory((h) => h.slice(0, -1));
             setStep(-1);
           }}
@@ -111,10 +151,12 @@ function Game({
         </button>
         <button onClick={reset}>Restart</button>
         <button
+          disabled={!ready}
           className="primary"
           onClick={() => {
             if (step < 0 || step === route.length) {
               reset();
+              setAssisted(true);
               setStep(0);
             }
             run(!running);
@@ -127,13 +169,26 @@ function Game({
               : "Replay"}
         </button>
       </div>
-      <small>Seed {seed} · Practice only</small>
+      <small>
+        {practice ? "Free the red key" : "Seed " + entries[index].seed} ·
+        Practice only
+      </small>
     </main>
   );
 }
 function App({ entries }: { entries: Entry[] }) {
   const [index, select] = useState(0);
-  return <Game key={index} entries={entries} index={index} select={select} />;
+  const [records, setRecords] = useState<Record<number, number>>({});
+  return (
+    <Game
+      key={index}
+      entries={entries}
+      index={index}
+      select={select}
+      best={records[index]}
+      record={(score) => setRecords((old) => ({ ...old, [index]: score }))}
+    />
+  );
 }
 declare const __PILOT_BOARDS__: Entry[];
 createRoot(document.getElementById("root")!).render(

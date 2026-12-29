@@ -22,6 +22,7 @@ type Drag = {
   limits: Map<string, ReturnType<typeof legal>>;
   frame?: number;
   preview?: Preview;
+  layer?: HTMLCanvasElement;
   move?: Move;
 };
 function HintOverlay({
@@ -108,13 +109,15 @@ export function BoardView({
 }: Props) {
   const host = useRef<HTMLDivElement>(null),
     drag = useRef<Drag | null>(null);
-  const render = useRef<(p?: Preview) => void>(() => {});
+  const render = useRef<(subset?: Piece[]) => void>(() => {});
+  const dragLayer = useRef<HTMLCanvasElement | null>(null);
   const [selected, setSelected] = useState("");
   const [error, setError] = useState(false);
   const latest = useRef({ level, pieces });
   function cancelGesture() {
     const current = drag.current;
     if (current?.frame !== undefined) cancelAnimationFrame(current.frame);
+    current?.layer?.remove();
     drag.current = null;
   }
   function commit(m: Move) {
@@ -182,17 +185,28 @@ export function BoardView({
           scene: {
             create(this: import("phaser").Scene) {
               if (dead) return;
-              const tex = this.textures.createCanvas("puzzle", 1200, 1200)!;
-              this.add.image(0, 0, tex).setOrigin(0);
-              render.current = (preview) => {
+              // The puzzle is static between gestures. Let Phaser own the canvas
+              // and lifecycle without copying a full texture on every idle frame.
+              const game = this.game;
+              const ctx = game.canvas.getContext("2d")!;
+              render.current = (subset) => {
                 const { level, pieces } = latest.current;
-                paint(tex.context, level, pieces, preview);
-                tex.refresh();
+                ctx.save();
+                paint(ctx, level, subset ?? pieces);
+                ctx.restore();
               };
+              game.events.on(P.Core.Events.POST_RENDER, () => {
+                if (dead) return;
+                game.pause();
+                render.current();
+                if (drag.current?.layer) refreshDrag(drag.current);
+              });
               render.current();
               onReady(true);
               document.fonts.ready.then(() => {
-                if (!dead) render.current(drag.current?.preview);
+                if (dead) return;
+                if (drag.current?.layer) refreshDrag(drag.current);
+                else render.current();
               });
             },
           },
@@ -208,6 +222,13 @@ export function BoardView({
       window.removeEventListener("blur", stop);
     };
   }, [onReady]);
+  function refreshDrag(t: Drag) {
+    const { level, pieces } = latest.current;
+    const linked = pieces.find((p) => p.id === t.id)?.link;
+    const moving = pieces.filter((p) => p.id === t.id || (linked && p.link));
+    render.current(pieces.filter((p) => !moving.includes(p)));
+    paint(t.layer!.getContext("2d")!, level, moving, undefined, true);
+  }
   function track(e: React.PointerEvent, release = false) {
     const t = drag.current;
     if (!t || e.pointerId !== t.pointer || disabled) return;
@@ -233,7 +254,24 @@ export function BoardView({
     if (t.frame === undefined)
       t.frame = requestAnimationFrame(() => {
         t.frame = undefined;
-        if (drag.current === t) render.current(t.preview);
+        if (drag.current !== t || !t.preview) return;
+        if (!t.layer) {
+          if (!t.preview.x && !t.preview.y) return;
+          const layer = (dragLayer.current ??=
+            document.createElement("canvas"));
+          if (layer.width !== 1200) layer.width = layer.height = 1200;
+          layer.className = "ghost dragPiece";
+          t.layer = layer;
+          refreshDrag(t);
+          host.current!.append(layer);
+        }
+        const scale = 100 / (level.N + 1.16);
+        t.layer.style.transform =
+          "translate3d(" +
+          t.preview.x * scale +
+          "%," +
+          t.preview.y * scale +
+          "%,0)";
       });
   }
   function release(e: React.PointerEvent) {

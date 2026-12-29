@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { chapters, profile as rules } from "../game/puzzles/profiles";
 import data from "../game/levels.json";
 import { Board, Piece, Move, play, expired, remaining } from "../game/engine";
+import { describeExit, describeResult } from "../game/mastery";
 import { BoardView } from "../game/browser/BoardView";
 import { tutorials } from "../game/tutorials";
 import { prepare, proposed } from "../game/puzzles/assign";
@@ -98,6 +99,7 @@ export default function Home() {
   const [lesson, setLesson] = useState(-1),
     [practice, setPractice] = useState(fresh(levels[0])),
     [demo, setDemo] = useState(false);
+  const [summary, setSummary] = useState("");
   const [menu, setMenu] = useState(""),
     [result, setResult] = useState(""),
     [feedback, setFeedback] = useState<string | { text: string; move: Move }>(
@@ -432,7 +434,11 @@ export default function Home() {
       return;
     }
     const next = advance(run, m, step.pieces);
-    setFeedback("");
+    setFeedback(
+      !teaching && step.exit
+        ? describeExit(pieces, step.pieces, remaining(board.P))
+        : "",
+    );
     if (teaching) setPractice(next);
     else setCampaign(next);
     if (remaining(step.pieces)) {
@@ -441,6 +447,8 @@ export default function Home() {
       if (!teaching) checkpoint(next);
       return;
     }
+    if (!teaching)
+      setSummary(describeResult(next.moves.length, profile.swipeBest[index]));
     victorySound();
     setResult("win");
     if (teaching)
@@ -692,7 +700,8 @@ export default function Home() {
             </div>
           )}
           <p>
-            {board.title} · {run.moves.length} moves
+            {board.title} ·{" "}
+            {win && !teaching ? summary : run.moves.length + " moves"}
           </p>
           {win && (teaching ? lesson < 9 : index < 29) && (
             <button

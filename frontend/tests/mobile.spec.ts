@@ -67,6 +67,33 @@ test("a cancelled gesture never commits and release paints once", async ({
       type: "touchMove",
       touchPoints: [{ x: x + dx * 40, y: y + dy * 40 }],
     });
+    if (end === "touchCancel") {
+      await expect(page.locator(".surface .dragPiece")).toBeVisible();
+      await page.evaluate(() => {
+        const orig = CanvasRenderingContext2D.prototype.roundRect;
+        document.body.dataset.tilePaints = "0";
+        CanvasRenderingContext2D.prototype.roundRect = function (...args) {
+          document.body.dataset.tilePaints = String(
+            Number(document.body.dataset.tilePaints) + 1,
+          );
+          return orig.apply(this, args);
+        };
+      });
+      for (const distance of [18, 22, 26])
+        await c.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x + dx * distance, y: y + dy * distance }],
+        });
+      await page.evaluate(
+        () =>
+          new Promise((r) =>
+            requestAnimationFrame(() => requestAnimationFrame(r)),
+          ),
+      );
+      expect(await page.locator("body").getAttribute("data-tile-paints")).toBe(
+        "0",
+      );
+    }
     if (end === "touchEnd")
       await page.evaluate(() => {
         document.addEventListener(
@@ -87,6 +114,7 @@ test("a cancelled gesture never commits and release paints once", async ({
       type: end as "touchCancel" | "touchEnd",
       touchPoints: [],
     });
+    await expect(page.locator(".dragPiece")).toHaveCount(0);
     await expect(page.locator(".stats strong").first()).toHaveText(
       end === "touchEnd" ? "1" : "0",
     );

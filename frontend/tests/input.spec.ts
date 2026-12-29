@@ -147,6 +147,7 @@ for (const [level, title] of ["First Steps", "Cross Traffic"].entries())
         );
       }
       await expect(page.locator("dialog h2")).toContainText("complete");
+      await expect(page.locator("dialog")).toContainText("First clear");
       await page.getByText("Play again").tap();
       await page.reload();
       await expect(page.locator(".stats")).toContainText(
