@@ -4,6 +4,7 @@ import { chapters, profile as rules } from "../game/puzzles/profiles";
 import data from "../game/levels.json";
 import { Board, Piece, Move, play, expired, remaining } from "../game/engine";
 import { describeExit, describeResult } from "../game/mastery";
+import { Soundtrack, AudioSettings } from "../game/browser/Soundtrack";
 import { BoardView } from "../game/browser/BoardView";
 import { tutorials } from "../game/tutorials";
 import { prepare, proposed } from "../game/puzzles/assign";
@@ -18,38 +19,8 @@ import {
   mute,
   audioReady,
 } from "../game/browser/audio";
+import { Icon } from "../game/browser/Icon";
 const levels: Board[] = data;
-const iconPaths = {
-  undo: "M9 5 3 11l6 6M3 11h11q7 0 7 8",
-  restart: "M4 4v6h6 M4 10a8.5 8.5 0 1 1 1 7",
-  grid: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
-  hint: "M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7zM9 8q0-2 2-3",
-  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
-  sound: "M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 5q6 7 0 14",
-  muted: "M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5",
-  settings:
-    "M10 2h4l.6 2.5 2 .9 2.3-1.1 2 3.4L19 9.5v5l1.9 1.8-2 3.4-2.3-1.1-2 .9L14 22h-4l-.6-2.5-2-.9-2.3 1.1-2-3.4L5 14.5v-5L3.1 7.7l2-3.4 2.3 1.1 2-.9zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
-  close: "M6 6l12 12M6 18 18 6",
-  star: "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z",
-};
-function Icon({ name }: { name: keyof typeof iconPaths }) {
-  return (
-    <svg
-      className={"glyph glyph-" + name}
-      width="21"
-      height="21"
-      viewBox="0 0 24 24"
-      fill={name === "star" ? "#ffcd39" : "none"}
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d={iconPaths[name]} />
-    </svg>
-  );
-}
 type Run = { history: Piece[][]; moves: Move[] };
 function fresh(b: Board): Run {
   return { history: [b.P], moves: [] };
@@ -442,14 +413,16 @@ export default function Home() {
     if (teaching) setPractice(next);
     else setCampaign(next);
     if (remaining(step.pieces)) {
-      if (step.exit) matchSound();
+      if (step.exit) matchSound(pieces, step.pieces);
       else slideSound();
       if (!teaching) checkpoint(next);
       return;
     }
     if (!teaching)
       setSummary(describeResult(next.moves.length, profile.swipeBest[index]));
-    victorySound();
+    victorySound(
+      !teaching && next.moves.length < (profile.swipeBest[index] ?? 0),
+    );
     setResult("win");
     if (teaching)
       update({
@@ -498,6 +471,7 @@ export default function Home() {
   if (!loaded) return <main>Opening Slidepop…</main>;
   return (
     <div className={profile.quiet ? "quiet" : ""}>
+      <Soundtrack enabled={!!profile.music} />
       <header>
         <button
           className="brand"
@@ -524,7 +498,8 @@ export default function Home() {
             <span>Tutorials</span>
           </button>
           <button
-            aria-label="Sound"
+            aria-label="Sound effects"
+            title="Sound effects"
             aria-pressed={profile.sound}
             onClick={() => {
               update({ ...profile, sound: !profile.sound });
@@ -788,9 +763,12 @@ export default function Home() {
           <button onClick={() => update({ ...profile, quiet: !profile.quiet })}>
             Reduced motion · {profile.quiet ? "On" : "Off"}
           </button>
-          <button onClick={() => update({ ...profile, sound: !profile.sound })}>
-            Sound · {profile.sound ? "On" : "Off"}
-          </button>
+          <AudioSettings
+            music={!!profile.music}
+            effects={profile.sound}
+            setMusic={(music) => update({ ...profile, music })}
+            setEffects={(sound) => update({ ...profile, sound })}
+          />
           <p>
             Swipe or flick a block to move one square. Swipe outward at a
             matching gate to exit. Linked pieces move together. With a keyboard,

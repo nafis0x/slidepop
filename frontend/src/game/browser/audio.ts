@@ -1,24 +1,52 @@
+import type { Piece } from "../engine";
 // Keep the soft attack and leave headroom for overlapping cues.
 const motionGain = 10 ** (3 / 20),
   rewardGain = 10 ** (2 / 20);
+let effects: AudioBuffer | undefined, output: GainNode;
+let lastClear = -Infinity,
+  chain = 0;
 let sound = true,
   audio: AudioContext;
 export function mute(value: boolean) {
   sound = !value;
+  if (output) output.gain.value = sound ? 1 : 0;
 }
 let friction: AudioBuffer,
   lastSlide = -Infinity;
 export function audioReady() {
   if (!sound || !window.AudioContext) return false;
-  audio ??= new AudioContext();
+  if (!audio) {
+    audio = new AudioContext();
+    output = audio.createGain();
+    output.connect(audio.destination);
+    // Until samples decode (or if offline loading fails), retain the synthesized cues.
+    void fetch("/slidepop-effects.wav")
+      .then((r) => r.arrayBuffer())
+      .then((bytes) => audio.decodeAudioData(bytes))
+      .then((buffer) => {
+        effects = buffer;
+      })
+      .catch(() => {});
+  }
   if (audio.state === "suspended") audio.resume();
   return true;
+}
+function sample(offset: number, duration: number) {
+  if (!effects) return;
+  const source = audio.createBufferSource();
+  source.buffer = effects;
+  source.connect(output);
+  source.start(audio.currentTime, offset, duration);
 }
 export function slideSound(kind: string = "slide") {
   if (!audioReady()) return;
   const t = audio.currentTime;
   if (kind === "drag" && t - lastSlide < 0.105) return;
   lastSlide = t;
+  if (kind === "slide" && effects) {
+    sample(0, 0.25);
+    return;
+  }
   if (!friction) {
     friction = audio.createBuffer(
       1,
@@ -44,15 +72,29 @@ export function slideSound(kind: string = "slide") {
   amp.gain.setValueAtTime(0, t);
   amp.gain.linearRampToValueAtTime(volume * motionGain, t + 0.035);
   amp.gain.exponentialRampToValueAtTime(0.0001, t + length);
-  src.connect(filter).connect(amp).connect(audio.destination);
+  src.connect(filter).connect(amp).connect(output);
   src.start(t, Math.random() * 0.05, length);
 }
 // One rounded rising pop for a color match, with no sharp attack.
-export function matchSound() {
+export function matchSound(before: Piece[], after: Piece[]) {
   if (!audioReady()) return;
   const t = audio.currentTime,
     osc = audio.createOscillator(),
     amp = audio.createGain();
+  for (const p of after) {
+    const old = before.find((candidate) => candidate.id === p.id);
+    if (old?.lock && !p.lock) {
+      sample(0.25, 0.25);
+      break;
+    }
+    if (old?.ice && !p.ice) {
+      sample(0.5, 0.75);
+      break;
+    }
+  }
+  chain = t - lastClear < 2.5 ? Math.min(4, chain + 1) : 0;
+  lastClear = t;
+  osc.detune.value = chain * 200;
   osc.type = "sine";
   osc.frequency.setValueAtTime(330, t);
   osc.frequency.exponentialRampToValueAtTime(494, t + 0.105);
@@ -61,14 +103,16 @@ export function matchSound() {
   amp.gain.linearRampToValueAtTime(0.036 * rewardGain, t + 0.04);
   amp.gain.linearRampToValueAtTime(0.028 * rewardGain, t + 0.13);
   amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
-  osc.connect(amp).connect(audio.destination);
+  osc.connect(amp).connect(output);
   osc.start(t);
   osc.stop(t + 0.37);
 }
-export function victorySound() {
+export function victorySound(record = false) {
   if (!audioReady()) return;
   const t = audio.currentTime + 0.07;
-  for (const [i, f] of [392, 493.88, 587.33, 783.99, 987.77].entries()) {
+  const notes = [392, 493.88, 587.33, 783.99, 987.77];
+  if (record) notes.push(1174.66, 1567.98);
+  for (const [i, f] of notes.entries()) {
     const at = t + i * 0.09,
       osc = audio.createOscillator(),
       amp = audio.createGain();
@@ -77,7 +121,7 @@ export function victorySound() {
     amp.gain.setValueAtTime(0, at);
     amp.gain.linearRampToValueAtTime(0.042 * rewardGain, at + 0.04);
     amp.gain.exponentialRampToValueAtTime(0.0001, at + 0.52);
-    osc.connect(amp).connect(audio.destination);
+    osc.connect(amp).connect(output);
     osc.start(at);
     osc.stop(at + 0.55);
   }

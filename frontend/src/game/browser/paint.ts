@@ -1,3 +1,4 @@
+import { emblems, drawMark, iconCenter } from "./icons";
 import { Board, Piece, dirs } from "../engine";
 export type Preview = { id: string; x: number; y: number };
 export const colors: Record<string, string> = {
@@ -16,22 +17,7 @@ export const colors: Record<string, string> = {
   pink: "#ff69aa",
   gray: "#939bad",
 };
-const symbols: Record<string, string> = {
-  orange: "□",
-  indigo: "♜",
-  lime: "☀",
-  teal: "✦",
-  plum: "♪",
-  brown: "◎",
-  cyan: "▽",
-  red: "△",
-  gold: "☆",
-  blue: "○",
-  mint: "◇",
-  violet: "+",
-  pink: "♡",
-  gray: "×",
-};
+
 function shade(c: string, n: number) {
   return (
     "rgb(" +
@@ -167,7 +153,7 @@ export function paint(
       box(x - 2, y - 2, w + 4, h + 4, 13, "#56301f");
       box(x, y, w, h, 12, colors[g.color]);
       if (g.stripe) stripes(x, y, w, h);
-      label(symbols[g.color], x + w / 2, y + h / 2, 34, "#28203b");
+      drawMark(c, emblems[g.color], x + w / 2, y + h / 2, 36);
       for (const sign of [-1, 1]) {
         c.save();
         c.translate(
@@ -223,31 +209,44 @@ export function paint(
     }
     const row = Math.min(...ys),
       col = Math.min(...xs);
-    let [x, y] = p.cells[0].map((v) => v * 100 + 50);
-    if (xs.every((v) => v === col)) y = (top + bottom) / 2;
-    if (ys.every((v) => v === row)) x = (col + Math.max(...xs) + 1) * 50;
-    const tag = p.lock
-      ? "Lock " + p.lock
-      : p.key
-        ? "Key"
-        : p.ice
-          ? "Ice " + p.ice
-          : p.link
-            ? "Link"
-            : p.bomb
-              ? "Fuse"
-              : "";
-    label(
-      symbols[p.color],
-      x,
-      y - (tag || p.inner ? 9 : -3),
-      42,
-      shade(base, -99),
-    );
-    if (tag || p.inner) {
-      box(x - 37, y + 12, 74, 30, 12, p.inner ? colors[p.inner] : "#fff9ed");
-      label(p.inner ? symbols[p.inner] : tag, x, y + 27, 22, "#272038");
+    const [x, y] = iconCenter(p.cells);
+    const wideSquare =
+      p.cells.length === 4 && new Set(xs).size === 2 && new Set(ys).size === 2;
+    c.save();
+    if (wideSquare) {
+      c.translate(x, y);
+      c.scale(1.6, 1.6);
+      c.translate(-x, -y);
     }
+    const status = p.lock ? "lock" : p.ice ? "ice" : p.key ? "key" : "";
+    const count = p.lock || p.ice;
+    const sub = !!(status || p.inner);
+    const side = !!(p.link || p.bomb);
+    const cy = y + (sub ? -12 : 4);
+    drawMark(c, emblems[p.color], x, cy, side ? 37 : sub ? 43 : 55);
+    if (sub) {
+      const width = (status ? (count ? 50 : 32) : 0) + (p.inner ? 32 : 0);
+      let left = x - width / 2;
+      if (status) {
+        box(left, y + 12, count ? 50 : 32, 32, 10, "#fffaf0");
+        drawMark(c, status, left + 16, y + 28, 25, true);
+        if (count) label(String(count), left + 38, y + 28, 24, "#26203f");
+        left += count ? 50 : 32;
+      }
+      if (p.inner) {
+        box(left, y + 12, 32, 32, 8, colors[p.inner]);
+        drawMark(c, emblems[p.inner], left + 16, y + 28, 26);
+      }
+    }
+    if (p.link) {
+      box(x - 46, cy - 13, 26, 26, 9, "#fffaf0");
+      drawMark(c, "link", x - 33, cy, 21, true);
+    }
+    if (p.bomb) {
+      box(x + 20, cy - 13, 26, 26, 9, "#952441");
+      drawMark(c, "bomb", x + 33, cy, 21, true);
+    }
+    c.restore();
     if (p.axis) {
       const hor = p.axis === "H";
       for (const s of [-1, 1]) {
@@ -266,18 +265,15 @@ export function paint(
         c.moveTo(-5, -12);
         c.lineTo(6, 0);
         c.lineTo(-5, 12);
-        c.lineWidth = 7;
         c.lineJoin = "round";
+        c.strokeStyle = "#302844";
+        c.lineWidth = 12;
+        c.stroke();
         c.strokeStyle = "white";
+        c.lineWidth = 6;
         c.stroke();
         c.restore();
       }
-    }
-    if (p.bomb) {
-      const [u, v] = p.cells.at(-1)!;
-      const badgeY = v * 100 + (xs.every((value) => value === col) ? 55 : 12);
-      box(u * 100 + 55, badgeY, 38, 34, 13, "#441e34");
-      label("!", u * 100 + 74, badgeY + 16, 27, "white");
     }
     c.restore();
   }

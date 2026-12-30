@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Board, Move, Piece, legal, dirs, play } from "../engine";
 import { contour, paint, Preview } from "./paint";
+import { emblems } from "./icons";
 import { audioReady, slideSound } from "./audio";
 type Props = {
   onReady: (value: boolean) => void;
@@ -335,6 +336,7 @@ export function BoardView({
             aria-label={[
               p.color,
               p.id,
+              emblems[p.color] + " symbol",
               "row " + (y + 1),
               "column " + (x + 1),
               p.axis === "H" ? "horizontal" : p.axis ? "vertical" : "",
@@ -342,7 +344,7 @@ export function BoardView({
               p.ice ? "frozen " + p.ice : "",
               p.key ? "key" : "",
               p.stripe ? "striped" : "",
-              p.inner,
+              p.inner && "inside " + p.inner + " " + emblems[p.inner],
               p.bomb ? "bomb" : "",
               p.link ? "linked" : "",
               level.gates

@@ -1,6 +1,13 @@
 ﻿import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { describeExit, describeResult } from "../../src/game/mastery";
+import { Soundtrack, AudioSettings } from "../../src/game/browser/Soundtrack";
+import {
+  matchSound,
+  slideSound,
+  victorySound,
+} from "../../src/game/browser/audio";
+import { Icon } from "../../src/game/browser/Icon";
 import { BoardView } from "../../src/game/browser/BoardView";
 import { play, remaining, type Move } from "../../src/game/engine";
 import { warmup } from "./warmup";
@@ -15,7 +22,9 @@ function Game({
   select,
   best,
   record,
+  controls,
 }: {
+  controls: React.ReactNode;
   entries: Entry[];
   index: number;
   select: (i: number) => void;
@@ -48,9 +57,14 @@ function Game({
     setDetail(
       next.exit ? describeExit(pieces, next.pieces, remaining(board.P)) : "",
     );
+    if (!running && remaining(next.pieces)) {
+      if (next.exit) matchSound(pieces, next.pieces);
+      else slideSound();
+    }
     if (!remaining(next.pieces)) {
       if (assisted) setSummary("Replay complete");
       else {
+        victorySound(history.length < (best ?? 0));
         setSummary(describeResult(history.length, best));
         if (best === undefined || history.length < best) record(history.length);
       }
@@ -147,9 +161,13 @@ function Game({
             setStep(-1);
           }}
         >
+          <Icon name="undo" />
           Undo
         </button>
-        <button onClick={reset}>Restart</button>
+        <button onClick={reset}>
+          <Icon name="restart" />
+          Restart
+        </button>
         <button
           disabled={!ready}
           className="primary"
@@ -162,6 +180,7 @@ function Game({
             run(!running);
           }}
         >
+          <Icon name={running ? "pause" : "play"} />
           {running
             ? "Pause"
             : step >= 0 && step < route.length
@@ -169,6 +188,7 @@ function Game({
               : "Replay"}
         </button>
       </div>
+      {controls}
       <small>
         {practice ? "Free the red key" : "Seed " + entries[index].seed} ·
         Practice only
@@ -179,15 +199,28 @@ function Game({
 function App({ entries }: { entries: Entry[] }) {
   const [index, select] = useState(0);
   const [records, setRecords] = useState<Record<number, number>>({});
+  const [music, setMusic] = useState(false);
+  const [effects, setEffects] = useState(true);
   return (
-    <Game
-      key={index}
-      entries={entries}
-      index={index}
-      select={select}
-      best={records[index]}
-      record={(score) => setRecords((old) => ({ ...old, [index]: score }))}
-    />
+    <>
+      <Soundtrack enabled={music} />
+      <Game
+        controls={
+          <AudioSettings
+            music={music}
+            effects={effects}
+            setMusic={setMusic}
+            setEffects={setEffects}
+          />
+        }
+        key={index}
+        entries={entries}
+        index={index}
+        select={select}
+        best={records[index]}
+        record={(score) => setRecords((old) => ({ ...old, [index]: score }))}
+      />
+    </>
   );
 }
 declare const __PILOT_BOARDS__: Entry[];

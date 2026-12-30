@@ -82,6 +82,16 @@ it("builds the open crossing preview", async () => {
         ) +
         "</style>",
     );
-  writeFileSync(root + "/index.html", page);
+  const offline = page
+    .replaceAll(
+      "/slidepop.mp3",
+      "data:audio/mpeg;base64," + readFileSync("public/slidepop.mp3", "base64"),
+    )
+    .replaceAll(
+      "/slidepop-effects.wav",
+      "data:audio/wav;base64," +
+        readFileSync("public/slidepop-effects.wav", "base64"),
+    );
+  writeFileSync(root + "/index.html", offline);
   assertUnchanged();
 }, 120000);

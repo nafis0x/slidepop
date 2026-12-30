@@ -12,6 +12,7 @@ export type Profile = {
   recordIds?: Record<number, string>;
   lessons: number[];
   sound: boolean;
+  music?: boolean;
   quiet: boolean;
   seen: boolean;
   run?: { level: number; moves: Move[]; revision: number; layoutId?: string };
@@ -25,6 +26,7 @@ export const empty: Profile = {
   swipeBest: {},
   lessons: [],
   sound: true,
+  music: false,
   quiet: false,
   seen: false,
   version: 1,

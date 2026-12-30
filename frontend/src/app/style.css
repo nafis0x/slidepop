@@ -278,6 +278,29 @@ dialog > button {
   width: 100%;
   margin-top: 8px;
 }
+.audioSettings {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.audioSettings button {
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 15px;
+  gap: 5px;
+}
+.audioSettings button[aria-pressed="true"] {
+  background: #dcf7eb;
+  color: #155b4b;
+  box-shadow: inset 0 -3px #a6e2cd;
+}
+@media (max-width: 380px) {
+  .audioSettings button {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+}
 .close {
   position: absolute;
   top: 4px;
