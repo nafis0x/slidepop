@@ -1,15 +1,16 @@
 import { test, expect } from "vitest";
-import { colors } from "../src/game/browser/paint";
-import { emblems, marks, iconCenter } from "../src/game/browser/icons";
-test("all puzzle colors have distinct vector emblems", () => {
-  const values = Object.keys(colors).map((color) => emblems[color]);
-  expect(values.every(Boolean)).toBe(true);
-  expect(new Set(values).size).toBe(values.length);
-  expect(new Set(values.map((name) => marks[name])).size).toBe(values.length);
-  for (const name of [...values, "lock", "key", "ice", "link", "bomb"])
-    expect(marks[name]).toMatch(/^M/);
+import { marks, iconCenter } from "../src/game/browser/icons";
+test("only rule indicators have glyphs", () => {
+  expect(Object.keys(marks).sort()).toEqual([
+    "bomb",
+    "ice",
+    "key",
+    "link",
+    "lock",
+  ]);
+  for (const path of Object.values(marks)) expect(path).toMatch(/^M/);
 });
-test("symbols sit at the center of solid pieces and inside the elbow of an L", () => {
+test("rule markers sit at the center of solid pieces and inside the elbow of an L", () => {
   expect(
     iconCenter([
       [1, 1],

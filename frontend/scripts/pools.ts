@@ -84,11 +84,7 @@ export function buildPools(numbers: number[], count: number, seed: number) {
     atlas[L] = variants;
     manifest[L] = pool.map((p) => p.id);
     starters.push(...(L === 1 ? pool : pool.slice(0, 1)));
-    // The optional worker requires its own verified track template.
-    if (L === 2)
-      staged["public/puzzles/template-" + L + ".json"] = JSON.stringify(
-        candidates[2],
-      );
+    // The optional track worker has a separate template.
     staged["public/puzzles/" + L + ".json"] = JSON.stringify(pool);
   }
   const pilot = numbers.length < 30 || process.env.STAGE_CATALOG === "1";

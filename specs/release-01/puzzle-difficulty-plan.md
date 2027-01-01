@@ -2,11 +2,20 @@
 
 ## Compact crossings for Levels 01-30
 
-The December 27 update replaces the older difficulty table. All 30 levels have ten offline-verified layouts. Levels 01 and 02 keep six and eight of their previous layouts respectively. Levels 03-06 now use compact crossings. Levels 07-30 include 237 boards with one fixed obstacle and three unchanged Layout A examples on 07, 08 and 09. Existing verified local assignments retain their original puzzles and hints.
+All 30 levels use ten offline-verified compact crossings each. The January 1 update replaces the remaining 14 perimeter layouts and revises the six other starter layouts. Levels 03–30 keep their existing puzzles. Levels 07–30 include 237 boards with one fixed obstacle and three unchanged Layout A examples on 07, 08 and 09. A saved starter with moves can finish on its original board with its original hints. When loading without an active run on that board, a retired starter gets a current layout. Clears and unlocks carry over. The displayed move record is specific to its layout.
+
+The [December play study](../../docs/superpowers/specs/2026-12-29-slidepop-competitor-research.md) measured 743 swipes across the ten Level 01 reference routes, with 51.8% repeating the same piece and direction immediately. Keep the original one-cell swipe and require another piece to move before each of the first six reference exits. Shorten the ending instead of easing the opening below five. Preserve the [mastery design](../../docs/superpowers/specs/2026-12-29-slidepop-mastery-design.md) for feedback, retries and records.
+
+| Current reference routes | Total per board | Immediate repeats | Last exit |
+| --- | --- | --- | --- |
+| 01 | 49–62 | 185/566 (32.7%) | 4 |
+| 02 | 65–76 | 241/725 (33.2%) | 3–6 |
+
+These are solution traces, not player timings or guarantees about every possible route. The campaign tests cap immediate repetition at 47% per starter and check the first six stages for required helpers. Recheck perceived effort with players after deployment.
 
 | Level | Shortest first exit in swipes | Minimum other controls guaranteed | Other controls on the shortest example |
 | --- | --- | --- | --- |
-| 01 | 5-8 | 1 | 1-2 |
+| 01 | 5 | 1 | 1-2 |
 | 02 | 7-9 | 3 | 3-4 |
 | 03 | 8-10 | 3 | 3-4 |
 | 04 | 9-11 | 3 | 3-4 |

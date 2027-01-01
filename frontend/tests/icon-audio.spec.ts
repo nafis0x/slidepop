@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 for (const pilot of [false, true]) {
   test(
     (pilot ? "practice" : "campaign") +
-      " has independent music and effects, plus named block symbols",
+      " has independent music and effects, with descriptive piece labels",
     async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 667 });
       await page.goto(
@@ -14,12 +14,12 @@ for (const pilot of [false, true]) {
       if (!pilot) await page.getByText("Skip and play").click();
       else await page.getByRole("combobox").selectOption({ label: "Warm-up" });
       await expect(page.locator("[data-piece]").first()).toHaveAccessibleName(
-        /symbol/,
+        /row \d+.*column \d+/,
       );
       if (pilot)
         await expect(
           page.locator('[data-piece="A"]').first(),
-        ).toHaveAccessibleName(/heart symbol.*key/i);
+        ).toHaveAccessibleName(/red.*key/i);
       const track = page.locator("audio");
       if (!pilot) await page.getByRole("button", { name: "Settings" }).click();
       const music = page.getByRole("button", { name: "Music", exact: true });

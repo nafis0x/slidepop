@@ -1,77 +1,9 @@
 {
-  "1-v3-12cddev": [
+  "1-v3-1kughyw": [
     {
-      "id": "E",
-      "helpers": [
-        "F"
-      ],
-      "required": [
-        "F"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D",
-        "C"
-      ],
-      "required": [
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
-    },
-    {
-      "id": "D",
+      "id": "H",
       "helpers": [
         "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 13,
-      "swipeFloor": 13
-    },
-    {
-      "id": "A",
-      "helpers": [
-        "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 17,
-      "swipeFloor": 17
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
-    },
-    {
-      "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-1144lx4": [
-    {
-      "id": "F",
-      "helpers": [
-        "E"
       ],
       "minimumHelpers": 1,
       "payoff": false,
@@ -79,327 +11,20 @@
       "swipeFloor": 5
     },
     {
-      "id": "C",
-      "helpers": [
-        "A",
-        "E",
-        "D",
-        "H",
-        "B"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 20,
-      "swipeFloor": 20
-    },
-    {
-      "id": "H",
-      "helpers": [
-        "B",
-        "D",
-        "E"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 9,
-      "swipeFloor": 9
-    },
-    {
-      "id": "A",
-      "helpers": [
-        "B",
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 9,
-      "swipeFloor": 9
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "D",
-      "helpers": [
-        "G"
-      ],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 7,
-      "swipeFloor": 1
-    },
-    {
       "id": "G",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 8,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-wocmbu": [
-    {
-      "id": "C",
       "helpers": [
-        "A",
-        "B"
-      ],
-      "required": [
-        "A",
-        "B"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 12,
-      "swipeFloor": 11
-    },
-    {
-      "id": "F",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
-    },
-    {
-      "id": "D",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
-    },
-    {
-      "id": "A",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-1a368zt": [
-    {
-      "id": "F",
-      "helpers": [
-        "D"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 6,
-      "swipeFloor": 6
-    },
-    {
-      "id": "H",
-      "helpers": [
-        "E",
         "A"
       ],
       "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "A",
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 11,
-      "swipeFloor": 11
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 9,
-      "swipeFloor": 9
-    },
-    {
-      "id": "D",
-      "helpers": [
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
       "swipes": 6,
       "swipeFloor": 6
     },
     {
-      "id": "A",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 8,
-      "swipeFloor": 1
-    },
-    {
-      "id": "G",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 8,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-1wb6hin": [
-    {
-      "id": "C",
-      "helpers": [
-        "A",
-        "B"
-      ],
-      "required": [
-        "A",
-        "B"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "G",
-      "helpers": [
-        "F"
-      ],
-      "required": [
-        "F"
-      ],
-      "payoff": false,
-      "swipes": 11,
-      "swipeFloor": 11
-    },
-    {
-      "id": "D",
-      "helpers": [
-        "F"
-      ],
-      "required": [
-        "F"
-      ],
-      "payoff": false,
-      "swipes": 13,
-      "swipeFloor": 13
-    },
-    {
-      "id": "A",
-      "helpers": [
-        "F",
-        "B"
-      ],
-      "required": [
-        "B"
-      ],
-      "payoff": false,
-      "swipes": 21,
-      "swipeFloor": 21
-    },
-    {
-      "id": "B",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
-    },
-    {
       "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 13,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-rqbiyg": [
-    {
-      "id": "H",
       "helpers": [
-        "C"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 5,
-      "swipeFloor": 5
-    },
-    {
-      "id": "G",
-      "helpers": [
-        "F",
-        "E",
-        "C"
+        "A",
+        "D"
       ],
       "minimumHelpers": 1,
       "payoff": false,
@@ -409,7 +34,89 @@
     {
       "id": "C",
       "helpers": [
+        "B",
+        "E"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "D",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 13,
+      "swipeFloor": 13
+    },
+    {
+      "id": "D",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    },
+    {
+      "id": "B",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-10ptrfx": [
+    {
+      "id": "B",
+      "helpers": [
+        "F",
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "C",
         "A",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "H",
+      "helpers": [
         "E"
       ],
       "minimumHelpers": 1,
@@ -420,7 +127,70 @@
     {
       "id": "D",
       "helpers": [
-        "F"
+        "A",
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 12,
+      "swipeFloor": 12
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "A",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "C",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-1th0oxq": [
+    {
+      "id": "E",
+      "helpers": [
+        "D",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "F",
+        "A",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "D"
       ],
       "minimumHelpers": 1,
       "payoff": false,
@@ -428,10 +198,30 @@
       "swipeFloor": 8
     },
     {
-      "id": "E",
+      "id": "H",
       "helpers": [
-        "A",
-        "F"
+        "C",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "A"
       ],
       "minimumHelpers": 1,
       "payoff": false,
@@ -439,6 +229,564 @@
       "swipeFloor": 13
     },
     {
+      "id": "C",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    },
+    {
+      "id": "A",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-mzhpc9": [
+    {
+      "id": "F",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "A",
+        "E",
+        "C",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "C",
+        "E",
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "B",
+        "E",
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "B",
+        "E"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "B",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 6,
+      "swipeFloor": 1
+    },
+    {
+      "id": "E",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-m5f8m0": [
+    {
+      "id": "C",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "E",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 6,
+      "swipeFloor": 6
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "B",
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 11,
+      "swipeFloor": 11
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "E"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 8,
+      "swipeFloor": 1
+    },
+    {
+      "id": "E",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-15doh2d": [
+    {
+      "id": "G",
+      "helpers": [
+        "B",
+        "F"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "A",
+        "E",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 6,
+      "swipeFloor": 6
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "A",
+        "E",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 6,
+      "swipeFloor": 6
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "E",
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "D",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "E",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-1vk4rqk": [
+    {
+      "id": "H",
+      "helpers": [
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "A",
+        "G",
+        "C",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "D",
+        "A",
+        "E",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "E",
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "A",
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 14,
+      "swipeFloor": 14
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "A",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    },
+    {
+      "id": "B",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-1pdne7k": [
+    {
+      "id": "H",
+      "helpers": [
+        "D",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "B",
+        "D",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 6,
+      "swipeFloor": 6
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "A",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "B",
+        "F"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 11,
+      "swipeFloor": 11
+    },
+    {
+      "id": "F",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "A",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-9fxgrs": [
+    {
+      "id": "B",
+      "helpers": [
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 4,
+      "swipeFloor": 4
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "F",
+        "D",
+        "G"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "A",
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "F"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 8,
+      "swipeFloor": 1
+    },
+    {
+      "id": "F",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "1-v3-7nnj2r": [
+    {
+      "id": "G",
+      "helpers": [
+        "C",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 5,
+      "swipeFloor": 5
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 6,
+      "swipeFloor": 6
+    },
+    {
       "id": "F",
       "helpers": [
         "A"
@@ -449,252 +797,400 @@
       "swipeFloor": 8
     },
     {
-      "id": "B",
+      "id": "A",
       "helpers": [
-        "A"
+        "B",
+        "D"
       ],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
     },
     {
-      "id": "A",
+      "id": "D",
+      "helpers": [
+        "C",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 12,
+      "swipeFloor": 12
+    },
+    {
+      "id": "B",
       "helpers": [],
       "minimumHelpers": 0,
       "payoff": true,
       "swipes": 7,
       "swipeFloor": 1
-    }
-  ],
-  "1-v3-16piy59": [
-    {
-      "id": "C",
-      "helpers": [
-        "A",
-        "B"
-      ],
-      "required": [
-        "A",
-        "B"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
     },
     {
-      "id": "E",
+      "id": "C",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-1ayjfca": [
+    {
+      "id": "I",
       "helpers": [
-        "D"
+        "A",
+        "E",
+        "H"
       ],
-      "required": [
-        "D"
-      ],
+      "minimumHelpers": 3,
       "payoff": false,
       "swipes": 9,
       "swipeFloor": 9
     },
     {
-      "id": "G",
-      "helpers": [
-        "F"
-      ],
-      "required": [
-        "F"
-      ],
-      "payoff": false,
-      "swipes": 11,
-      "swipeFloor": 11
-    },
-    {
       "id": "D",
       "helpers": [
-        "F"
+        "E",
+        "B",
+        "F",
+        "C",
+        "G"
       ],
-      "required": [
-        "F"
-      ],
+      "minimumHelpers": 3,
       "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "A",
+        "F",
+        "H"
+      ],
+      "minimumHelpers": 2,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "B",
+        "G",
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "C",
+        "G",
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
     },
     {
       "id": "A",
       "helpers": [
-        "F",
-        "B"
+        "G"
       ],
-      "required": [
-        "B"
-      ],
-      "payoff": false,
-      "swipes": 21,
-      "swipeFloor": 21
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 9,
+      "swipeFloor": 1
     },
     {
       "id": "B",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 12,
+      "swipes": 5,
       "swipeFloor": 1
     },
     {
-      "id": "F",
+      "id": "G",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 13,
+      "swipes": 6,
       "swipeFloor": 1
     }
   ],
-  "1-v3-o1n791": [
+  "2-v3-1kddx3o": [
     {
-      "id": "E",
+      "id": "I",
       "helpers": [
         "G",
-        "F"
+        "A",
+        "H"
       ],
-      "required": [
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "D",
         "F",
-        "G"
+        "C",
+        "B"
       ],
+      "minimumHelpers": 3,
       "payoff": false,
-      "swipes": 6,
-      "swipeFloor": 6
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "F",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 12,
-      "swipeFloor": 12
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 17,
-      "swipeFloor": 17
-    },
-    {
-      "id": "G",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 21,
-      "swipeFloor": 21
+      "swipes": 13,
+      "swipeFloor": 13
     },
     {
       "id": "D",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
-    },
-    {
-      "id": "A",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 13,
-      "swipeFloor": 1
-    }
-  ],
-  "1-v3-hlupoe": [
-    {
-      "id": "E",
       "helpers": [
-        "F"
+        "B",
+        "C",
+        "G",
+        "A"
       ],
-      "required": [
-        "F"
-      ],
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 9,
-      "swipeFloor": 9
-    },
-    {
-      "id": "F",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
+      "minimumHelpers": 2,
       "payoff": false,
       "swipes": 11,
       "swipeFloor": 11
     },
     {
-      "id": "B",
+      "id": "G",
       "helpers": [
-        "D"
+        "E"
       ],
-      "required": [
-        "D"
-      ],
+      "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
+      "swipes": 6,
+      "swipeFloor": 6
     },
     {
-      "id": "D",
+      "id": "E",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "C",
+        "F"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "A",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
       "swipes": 10,
       "swipeFloor": 1
     },
     {
-      "id": "A",
+      "id": "C",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 14,
+      "swipes": 6,
+      "swipeFloor": 1
+    },
+    {
+      "id": "F",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
       "swipeFloor": 1
     }
   ],
-  "1-v3-8fpd9p": [
+  "2-v3-1ympz06": [
+    {
+      "id": "I",
+      "helpers": [
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "A",
+        "D",
+        "F"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "E",
+        "B",
+        "H",
+        "G"
+      ],
+      "minimumHelpers": 2,
+      "payoff": false,
+      "swipes": 12,
+      "swipeFloor": 12
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "A",
+        "E",
+        "B",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 12,
+      "swipeFloor": 12
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "A",
+        "D"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "B",
+        "H"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "A",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "B",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    },
+    {
+      "id": "H",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 4,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-10ddb0w": [
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "E",
+        "B"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "B",
+        "D",
+        "E",
+        "F"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 14,
+      "swipeFloor": 14
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "D",
+        "E"
+      ],
+      "minimumHelpers": 2,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "E",
+        "D",
+        "B",
+        "I"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "I",
+      "helpers": [
+        "A",
+        "E"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 12,
+      "swipeFloor": 12
+    },
     {
       "id": "E",
       "helpers": [
@@ -706,65 +1202,120 @@
       "swipeFloor": 6
     },
     {
-      "id": "G",
+      "id": "A",
       "helpers": [
-        "F",
-        "H",
-        "C"
+        "B",
+        "D"
       ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 11,
+      "swipeFloor": 1
+    },
+    {
+      "id": "B",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
     },
     {
       "id": "D",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 3,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-8iq2bw": [
+    {
+      "id": "I",
       "helpers": [
         "C",
         "F",
         "H"
       ],
-      "minimumHelpers": 1,
+      "minimumHelpers": 3,
       "payoff": false,
-      "swipes": 11,
-      "swipeFloor": 11
+      "swipes": 9,
+      "swipeFloor": 9
     },
     {
-      "id": "F",
+      "id": "G",
       "helpers": [
-        "A"
+        "C",
+        "D",
+        "E"
       ],
-      "minimumHelpers": 1,
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "D",
+      "helpers": [
+        "A",
+        "E"
+      ],
+      "minimumHelpers": 2,
       "payoff": false,
       "swipes": 7,
       "swipeFloor": 7
     },
     {
-      "id": "H",
+      "id": "E",
       "helpers": [
-        "A"
+        "C",
+        "H"
       ],
       "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 6,
-      "swipeFloor": 6
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "B",
+        "F"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
     },
     {
       "id": "A",
       "helpers": [
+        "F",
         "B"
       ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 13,
-      "swipeFloor": 13
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 12,
+      "swipeFloor": 1
     },
     {
-      "id": "C",
+      "id": "F",
       "helpers": [],
       "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 9,
+      "swipes": 7,
       "swipeFloor": 1
     },
     {
@@ -776,816 +1327,480 @@
       "swipeFloor": 1
     }
   ],
-  "2-v3-i74zs7": [
+  "2-v3-18yvt5l": [
     {
-      "id": "E",
+      "id": "H",
+      "helpers": [
+        "C",
+        "D",
+        "G"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "D",
+        "E",
+        "B"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "I",
       "helpers": [
         "A",
-        "B",
-        "C",
-        "D"
+        "G",
+        "C"
       ],
-      "required": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "minimumHelpers": 2,
       "payoff": false,
       "swipes": 8,
       "swipeFloor": 8
     },
     {
-      "id": "A",
+      "id": "G",
       "helpers": [
-        "D",
-        "C",
-        "B"
+        "C"
       ],
-      "required": [
-        "B",
-        "C",
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "E",
+      "helpers": [
         "D"
       ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "B"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "C",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    },
+    {
+      "id": "B",
+      "helpers": [
+        "D"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "D",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-1cd0xev": [
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "H",
+        "I"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "A",
+        "C",
+        "D",
+        "I"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "B",
+        "I"
+      ],
+      "minimumHelpers": 2,
       "payoff": false,
       "swipes": 12,
       "swipeFloor": 12
     },
     {
-      "id": "D",
+      "id": "A",
       "helpers": [
-        "B",
-        "C"
+        "E",
+        "I",
+        "B"
       ],
-      "required": [
-        "B",
-        "C"
-      ],
+      "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 17,
-      "swipeFloor": 17
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
       "swipes": 10,
-      "swipeFloor": 1
+      "swipeFloor": 10
     },
-    {
-      "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 13,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1t1v8h2": [
     {
       "id": "E",
       "helpers": [
-        "A",
-        "B",
         "C",
         "D"
       ],
-      "required": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "minimumHelpers": 1,
       "payoff": false,
       "swipes": 8,
       "swipeFloor": 8
     },
     {
-      "id": "A",
-      "helpers": [
-        "D",
-        "C",
-        "B"
-      ],
-      "required": [
-        "B",
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 15,
-      "swipeFloor": 15
-    },
-    {
-      "id": "D",
-      "helpers": [
-        "B",
-        "C"
-      ],
-      "required": [
-        "B",
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
-    },
-    {
       "id": "B",
       "helpers": [
         "C"
       ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 10,
-      "swipeFloor": 1
-    },
-    {
-      "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 14,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1sq5oib": [
-    {
-      "id": "E",
-      "helpers": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "required": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "minimumHelpers": 1,
       "payoff": false,
       "swipes": 8,
       "swipeFloor": 8
     },
     {
-      "id": "A",
-      "helpers": [
-        "D",
-        "C",
-        "B"
-      ],
-      "required": [
-        "B",
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 13
+      "id": "C",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 8,
+      "swipeFloor": 1
     },
     {
       "id": "D",
-      "helpers": [
-        "B",
-        "C"
-      ],
-      "required": [
-        "B",
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 19,
-      "swipeFloor": 19
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 17,
-      "swipeFloor": 16
-    },
-    {
-      "id": "C",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 10,
+      "swipes": 6,
       "swipeFloor": 1
     },
     {
-      "id": "F",
+      "id": "I",
       "helpers": [],
-      "required": [],
+      "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 14,
+      "swipes": 6,
       "swipeFloor": 1
     }
   ],
-  "2-v3-gg15v": [
+  "2-v3-r07wi2": [
     {
-      "id": "B",
+      "id": "I",
       "helpers": [
-        "F",
         "E",
-        "D",
+        "H",
         "C"
       ],
-      "required": [
-        "C",
-        "D",
-        "E",
-        "F"
-      ],
+      "minimumHelpers": 3,
       "payoff": false,
       "swipes": 9,
       "swipeFloor": 9
     },
     {
-      "id": "F",
+      "id": "B",
       "helpers": [
         "C",
-        "D",
-        "E"
-      ],
-      "required": [
-        "C",
-        "D",
-        "E"
-      ],
-      "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "E",
-        "D"
-      ],
-      "required": [
-        "D",
-        "E"
-      ],
-      "payoff": false,
-      "swipes": 25,
-      "swipeFloor": 25
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 19,
-      "swipeFloor": 19
-    },
-    {
-      "id": "D",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
-    },
-    {
-      "id": "A",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 14,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1ednkcx": [
-    {
-      "id": "E",
-      "helpers": [
         "A",
-        "B",
-        "C",
+        "G",
+        "F",
         "D"
       ],
-      "required": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
+      "minimumHelpers": 3,
       "payoff": false,
       "swipes": 8,
       "swipeFloor": 8
     },
     {
-      "id": "A",
+      "id": "C",
       "helpers": [
         "D",
-        "C",
-        "B"
+        "A",
+        "H"
       ],
-      "required": [
+      "minimumHelpers": 2,
+      "payoff": false,
+      "swipes": 9,
+      "swipeFloor": 9
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "E",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "F",
+      "helpers": [
+        "A"
+      ],
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "D",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    },
+    {
+      "id": "H",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 7,
+      "swipeFloor": 1
+    },
+    {
+      "id": "A",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 5,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-gxz13d": [
+    {
+      "id": "I",
+      "helpers": [
         "B",
         "C",
         "D"
       ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "G",
+      "helpers": [
+        "D",
+        "E",
+        "C"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "C",
+      "helpers": [
+        "D",
+        "B",
+        "A"
+      ],
+      "minimumHelpers": 2,
+      "payoff": false,
+      "swipes": 10,
+      "swipeFloor": 10
+    },
+    {
+      "id": "A",
+      "helpers": [
+        "B",
+        "D"
+      ],
+      "minimumHelpers": 1,
       "payoff": false,
       "swipes": 11,
       "swipeFloor": 11
     },
     {
-      "id": "D",
-      "helpers": [
-        "B",
-        "C"
-      ],
-      "required": [
-        "B",
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 18,
-      "swipeFloor": 18
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 19,
-      "swipeFloor": 19
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
-    },
-    {
       "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1r2tjsu": [
-    {
-      "id": "E",
-      "helpers": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "required": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "A",
       "helpers": [
         "D",
-        "C",
         "B"
       ],
-      "required": [
-        "B",
-        "C",
-        "D"
-      ],
+      "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "D",
-      "helpers": [
-        "B",
-        "C"
-      ],
-      "required": [
-        "B",
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 22,
-      "swipeFloor": 22
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "C"
-      ],
-      "required": [
-        "C"
-      ],
-      "payoff": false,
-      "swipes": 17,
-      "swipeFloor": 17
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
       "swipes": 10,
-      "swipeFloor": 1
-    },
-    {
-      "id": "F",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 13,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-ljxa0": [
-    {
-      "id": "F",
-      "helpers": [
-        "H",
-        "C",
-        "E"
-      ],
-      "minimumHelpers": 3,
-      "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "I",
-      "helpers": [
-        "C",
-        "A",
-        "E"
-      ],
-      "minimumHelpers": 3,
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "H",
-      "helpers": [
-        "E",
-        "A",
-        "B",
-        "D"
-      ],
-      "minimumHelpers": 2,
-      "payoff": false,
-      "swipes": 16,
-      "swipeFloor": 16
+      "swipeFloor": 10
     },
     {
       "id": "E",
       "helpers": [
-        "G",
-        "C"
+        "B",
+        "D"
       ],
       "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 7,
-      "swipeFloor": 7
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 5,
-      "swipeFloor": 5
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D",
-        "A"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "A",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 5,
-      "swipeFloor": 1
-    },
-    {
-      "id": "G",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 7,
-      "swipeFloor": 1
+      "swipes": 9,
+      "swipeFloor": 9
     },
     {
       "id": "D",
       "helpers": [],
       "minimumHelpers": 0,
       "payoff": true,
-      "swipes": 9,
+      "swipes": 6,
       "swipeFloor": 1
-    }
-  ],
-  "2-v3-1aivi9d": [
+    },
     {
       "id": "B",
       "helpers": [
+        "H"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 6,
+      "swipeFloor": 1
+    },
+    {
+      "id": "H",
+      "helpers": [],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 6,
+      "swipeFloor": 1
+    }
+  ],
+  "2-v3-1bqnkww": [
+    {
+      "id": "D",
+      "helpers": [
+        "E",
+        "I",
+        "B"
+      ],
+      "minimumHelpers": 3,
+      "payoff": false,
+      "swipes": 7,
+      "swipeFloor": 7
+    },
+    {
+      "id": "H",
+      "helpers": [
+        "E",
         "F",
-        "E",
-        "D",
-        "C"
+        "G"
       ],
-      "required": [
-        "C",
-        "D",
-        "E",
-        "F"
-      ],
+      "minimumHelpers": 3,
       "payoff": false,
-      "swipes": 9,
-      "swipeFloor": 9
+      "swipes": 10,
+      "swipeFloor": 10
     },
     {
       "id": "F",
       "helpers": [
-        "C",
-        "D",
-        "E"
+        "A",
+        "B",
+        "G",
+        "I"
       ],
-      "required": [
-        "C",
-        "D",
-        "E"
-      ],
+      "minimumHelpers": 2,
       "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
+      "swipes": 7,
+      "swipeFloor": 7
     },
     {
-      "id": "C",
+      "id": "B",
       "helpers": [
-        "E",
-        "D"
+        "I"
       ],
-      "required": [
-        "D",
+      "minimumHelpers": 1,
+      "payoff": false,
+      "swipes": 8,
+      "swipeFloor": 8
+    },
+    {
+      "id": "G",
+      "helpers": [
         "E"
       ],
+      "minimumHelpers": 1,
       "payoff": false,
-      "swipes": 24,
-      "swipeFloor": 24
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "D"
-      ],
-      "required": [
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 19,
-      "swipeFloor": 19
-    },
-    {
-      "id": "D",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 12,
-      "swipeFloor": 1
+      "swipes": 11,
+      "swipeFloor": 11
     },
     {
       "id": "A",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 13,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1xybe3v": [
-    {
-      "id": "F",
       "helpers": [
-        "G",
-        "H",
-        "B"
+        "E"
       ],
-      "minimumHelpers": 3,
+      "minimumHelpers": 1,
       "payoff": false,
       "swipes": 9,
       "swipeFloor": 9
-    },
-    {
-      "id": "H",
-      "helpers": [
-        "B",
-        "D",
-        "E",
-        "C"
-      ],
-      "minimumHelpers": 3,
-      "payoff": false,
-      "swipes": 15,
-      "swipeFloor": 15
     },
     {
       "id": "I",
       "helpers": [
-        "B",
-        "D",
-        "G"
-      ],
-      "minimumHelpers": 2,
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "B",
-      "helpers": [
         "C"
       ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 5,
-      "swipeFloor": 5
-    },
-    {
-      "id": "C",
-      "helpers": [
-        "A"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "A",
-      "helpers": [
-        "D",
-        "G"
-      ],
-      "minimumHelpers": 1,
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "E",
-      "helpers": [],
-      "minimumHelpers": 0,
-      "payoff": true,
-      "swipes": 8,
-      "swipeFloor": 1
-    },
-    {
-      "id": "D",
-      "helpers": [],
       "minimumHelpers": 0,
       "payoff": true,
       "swipes": 6,
       "swipeFloor": 1
     },
     {
-      "id": "G",
+      "id": "C",
+      "helpers": [
+        "E"
+      ],
+      "minimumHelpers": 0,
+      "payoff": true,
+      "swipes": 9,
+      "swipeFloor": 1
+    },
+    {
+      "id": "E",
       "helpers": [],
       "minimumHelpers": 0,
       "payoff": true,
       "swipes": 6,
-      "swipeFloor": 1
-    }
-  ],
-  "2-v3-1wtww4m": [
-    {
-      "id": "A",
-      "helpers": [
-        "D",
-        "C",
-        "B"
-      ],
-      "required": [
-        "B",
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 8,
-      "swipeFloor": 8
-    },
-    {
-      "id": "E",
-      "helpers": [
-        "B",
-        "C",
-        "D"
-      ],
-      "required": [
-        "B",
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 13,
-      "swipeFloor": 13
-    },
-    {
-      "id": "B",
-      "helpers": [
-        "D",
-        "C"
-      ],
-      "required": [
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 14,
-      "swipeFloor": 14
-    },
-    {
-      "id": "F",
-      "helpers": [
-        "C",
-        "D"
-      ],
-      "required": [
-        "C",
-        "D"
-      ],
-      "payoff": false,
-      "swipes": 24,
-      "swipeFloor": 24
-    },
-    {
-      "id": "D",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
-      "swipeFloor": 1
-    },
-    {
-      "id": "C",
-      "helpers": [],
-      "required": [],
-      "payoff": true,
-      "swipes": 11,
       "swipeFloor": 1
     }
   ],

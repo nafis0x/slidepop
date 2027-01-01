@@ -19,9 +19,9 @@ function finishLayer(board, pieces, id, play) {
   }
 }
 
-export function campaign(base, seed, play, wall = -1) {
+export function campaign(base, seed, play, wall = -1, finish) {
   const L = base.L,
-    board = build(L, seed);
+    board = build(L, seed, finish);
   if (board && wall >= 0) board.walls = [wall];
   const result = board && solve(board);
   if (!result) return;

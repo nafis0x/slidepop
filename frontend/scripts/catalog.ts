@@ -9,40 +9,38 @@ import { replayStages } from "../src/game/puzzles/stages";
 import { verifySustained } from "../src/game/puzzles/branches";
 import type { Candidate } from "../src/game/puzzles/verify";
 import { profile } from "../src/game/puzzles/profiles";
-import { tracks } from "./tracks";
-
-// Each row stores the base seed and wall cell (-1 for none). Null retains
-// the corresponding original track. Previous assignments are kept separately.
+// An optional gate adjustment shortens the final stretch of a starter.
+type Row = [
+  seed: number,
+  wall: number,
+  finish?: { index: number; dir: string; s: number } | null,
+];
+const bank = seeds as unknown as Record<number, Row[]>;
 const generated = new WeakSet<Candidate>();
-function crossing(L: number, seed: number, wall: number) {
-  const c = campaign(levels[L - 1], seed, play, wall) as
+function crossing(L: number, [seed, wall, finish]: Row) {
+  const c = campaign(levels[L - 1], seed, play, wall, finish) as
     (Candidate & { proof: number[][] }) | undefined;
   if (!c) throw Error("Unverified seed " + seed);
   generated.add(c);
   return c;
 }
-export function collect(L: number, count: number, seed: number) {
-  const rows = (seeds as Record<number, (number[] | null)[]>)[L];
-  const original = L <= 2 ? tracks(L, count, seed) : [];
-  return rows
-    .slice(0, count)
-    .map((row, i) => (row ? crossing(L, row[0], row[1]) : original[i]));
+export function collect(L: number, count: number, _seed: number) {
+  return bank[L].slice(0, count).map((row) => crossing(L, row));
 }
 export function verify(c: Candidate) {
   const { board, route, seed } = c,
     L = board.L;
-  const entry = (seeds as Record<number, (number[] | null)[]>)[L].find(
-    (r) => r?.[0] === seed,
-  );
+  const entry = bank[L].find(([id]) => id === seed);
   if (!entry && L <= 2)
     return verifySustained(c, profile(L), {
       maxStates: 500000,
       deadline: Infinity,
     });
+  if (!entry) throw Error("Unknown seed " + seed);
   validate(board);
   const original = generated.has(c)
     ? (c as ReturnType<typeof crossing>)
-    : crossing(L, seed, entry?.[1] ?? -1);
+    : crossing(L, entry);
   if (
     !same(board, original.board) ||
     !same(

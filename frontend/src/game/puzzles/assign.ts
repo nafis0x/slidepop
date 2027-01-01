@@ -13,12 +13,24 @@ export function prepare(
   const recordIds = { ...p.recordIds };
   for (let i = 0; i < Object.keys(manifest).length; i++) {
     const current = layouts[i];
+    // Finish an in-progress starter on its original board. On the next
+    // fresh session, move retired starters to the new pool. Level clears
+    // stay in best, while a move record belongs only to its own layout.
+    const keepPrevious =
+      i >= 2 ||
+      (run?.level === i &&
+        run.layoutId === current?.id &&
+        run.moves?.length > 0);
     if (
       current &&
       (!compatible(current, i + 1) ||
         (current.source === "pool" &&
-          ![manifest, previous].some((pool) =>
-            (pool as Record<string, string[]>)[i + 1]?.includes(current.id),
+          !(manifest as Record<string, string[]>)[i + 1]?.includes(
+            current.id,
+          ) &&
+          !(
+            keepPrevious &&
+            (previous as Record<string, string[]>)[i + 1]?.includes(current.id)
           )))
     ) {
       delete layouts[i];

@@ -401,7 +401,7 @@ export default function Home() {
     const step = play(board, pieces, m, ms);
     if (!step) {
       slideSound("stop");
-      setFeedback("Blocked. Check the path and the symbol.");
+      setFeedback("Blocked. Check the path, gate color and width.");
       return;
     }
     const next = advance(run, m, step.pieces);

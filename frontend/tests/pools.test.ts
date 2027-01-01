@@ -1,4 +1,4 @@
-import { verify } from "../scripts/catalog";
+import { lowerBound, verify } from "../scripts/catalog";
 import { decisions } from "../scripts/tracks";
 import { expect, it } from "vitest";
 import manifest from "../src/game/puzzles/manifest.json";
@@ -80,7 +80,7 @@ it("pool coverage and winning routes", () => {
         }
         expect(impacts, l.id).toBe(true);
       }
-      if (L >= 3 && L <= 6) {
+      if (L <= 6) {
         const board = l.board,
           steps = paths[l.id];
         let p = board.P,
@@ -122,6 +122,24 @@ it("pool coverage and winning routes", () => {
       }
       expect(v, l.id).toMatchObject({ ok: true });
       if (!v.ok) throw Error(v.reason);
+      if (L <= 2) {
+        const steps = paths[l.id];
+        const repeated = steps.filter(
+          (m, i) => i && m.d === steps[i - 1].d && m.id === steps[i - 1].id,
+        );
+        expect(repeated.length / steps.length, l.id).toBeLessThanOrEqual(0.47);
+        expect(steps.length, l.id).toBeLessThanOrEqual(L === 1 ? 65 : 76);
+        expect(v.opening, l.id).toBeGreaterThanOrEqual(L === 1 ? 5 : 7);
+        expect(v.opening, l.id).toBeLessThanOrEqual(L === 1 ? 5 : 9);
+        expect(v.report.at(-1)!.swipes, l.id).toBeGreaterThanOrEqual(2);
+        expect(v.report.at(-1)!.swipes, l.id).toBeLessThanOrEqual(
+          L === 1 ? 4 : 6,
+        );
+        for (const row of v.report.slice(0, 6)) {
+          expect(lowerBound(row), l.id).toBeGreaterThanOrEqual(1);
+          expect(row.swipes, l.id).toBeLessThanOrEqual(16);
+        }
+      }
       if (hints)
         expect(hints[l.id]).toBe(paths[l.id].map((m) => m.id + m.d).join(""));
       expect(v.margin).toBeGreaterThan(0);

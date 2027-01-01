@@ -22,7 +22,7 @@ const dirs = [1, -1, 6, -6],
     "lime",
     "gray",
   ];
-export function build(L, num) {
+export function build(L, num, finish) {
   seed = num;
   let P = [],
     walls = [],
@@ -54,6 +54,7 @@ export function build(L, num) {
     [7, 8],
     [7, 8],
   ];
+  if (L === 1) groups.length = 8;
   const rock = [5, 6, 9, 13, 17, 20, 22, 24, 26, 28, 30].includes(L);
   if (rock) groups.push([7, 8]);
   for (let i = 0; i < groups.length; i++) {
@@ -78,7 +79,7 @@ export function build(L, num) {
     P[9].rock = true;
     if (L === 9) P[0].stripe = true;
   }
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < Math.min(9, P.length); i++) {
     let p = P[i],
       opts = [];
     for (let j = 0; j < 4; j++) {
@@ -90,7 +91,7 @@ export function build(L, num) {
           Math.abs(Math.min(...dim(axis)) - s) +
           (j % 2 ? Math.min(...dim(1 - axis)) : 5 - Math.max(...dim(1 - axis)));
         if (
-          d < (i < 3 ? 4 : 3) ||
+          d < (L <= 2 ? 2 : i < 3 ? 4 : 3) ||
           gates.some(
             (h) => h.dir === letters[j] && s < h.s + h.len && s + len > h.s,
           )
@@ -108,9 +109,25 @@ export function build(L, num) {
     if (!opts.length) return;
     gates.push(opts[rand(opts.length)]);
   }
-  if (L === 1) {
-    P.pop();
-    gates.pop();
+
+  if (finish) {
+    const { index, dir, s } = finish,
+      p = P[index],
+      axis = "RL".includes(dir) ? 1 : 0;
+    gates[index] = {
+      s,
+      len: new Set(p.cells.map((c) => c[axis])).size,
+      dir,
+      color: p.color,
+    };
+    const g = gates[index];
+    if (
+      gates.some(
+        (h, i) =>
+          i !== index && h.dir === dir && s < h.s + h.len && s + g.len > h.s,
+      )
+    )
+      return;
   }
   if (new Set(gates.map((g) => g.dir)).size < 4) return;
   return {
@@ -300,7 +317,7 @@ export function crossings() {
 export function band(L) {
   if (L <= 6)
     return [
-      [5, 8, 1],
+      [5, 5, 1],
       [7, 9, 3],
       [8, 10, 3],
       [9, 11, 3],

@@ -6,26 +6,26 @@ Each column shows a solo escape witness for an unlinked piece after the precedin
 
 | Layout | Escape witnesses by stage |
 | --- | --- |
-| 1-v3-12cddev | - / - / - / - / C:DLLLLUUUURU / F:DDDLLLUUUULU |
-| 1-v3-1144lx4 | - / - / - / - / - / - / D:RURUUULU / G:RRDDDLLL |
-| 1-v3-wocmbu | - / - / - / - / D:RRDDDDLLLLL / A:RRRDRDDDLLLD |
-| 1-v3-1a368zt | - / - / - / - / - / - / A:RRRRDDDR / G:UUURRRRU |
-| 1-v3-1wb6hin | - / - / - / - / - / B:DDRRRRUUUULU / F:DDDDRRRRUUUUR |
-| 1-v3-rqbiyg | - / - / - / - / - / - / - / A:RRUUULU |
-| 1-v3-16piy59 | - / - / - / - / - / B:DDLLLLUUUURU / F:DDDDLLLULUUUL |
-| 1-v3-o1n791 | - / - / - / - / - / D:LLLLUUUURRRU / A:DLLLLUUURRRRR |
-| 1-v3-hlupoe | - / - / - / - / D:RRRUUUULLU / A:URRRDRDDDLLLLL |
-| 1-v3-8fpd9p | - / - / - / - / - / - / B:DRDDDLLLUL / B:DLLDDL |
-| 2-v3-i74zs7 | - / - / - / - / C:DDRRRRUUUR / F:DDDDRRRURUUUU |
-| 2-v3-1t1v8h2 | - / - / - / - / C:LLUUUURRRU / F:LLLLUUUURRRDRR |
-| 2-v3-1sq5oib | - / - / - / - / C:ULLUUURRRU / F:LULLULUURRRRDR |
-| 2-v3-gg15v | - / - / - / - / D:UUULLLLDDDL / A:RUUUULLLDDDDLD |
-| 2-v3-1ednkcx | - / - / - / - / C:DDLLLULUUUL / F:DDDDLLLUUUUU |
-| 2-v3-1r2tjsu | - / - / - / - / C:URUUULLLLU / F:RRRURUUULLLLL |
-| 2-v3-ljxa0 | - / - / - / - / - / - / A:DLLLD / D:DRRRRDDDR / D:DDDDRRRRR |
-| 2-v3-1aivi9d | - / - / - / - / D:LLLDDDDRRRRD / A:ULLLLDDDRRRRR |
-| 2-v3-1xybe3v | - / - / - / - / - / - / E:UUUULLLU / D:RUUUUU / G:DRRRRR |
-| 2-v3-1wtww4m | - / - / - / - / D:DDRRRURUUUU / C:DDDDRRRRUUR |
+| 1-v3-1kughyw | - / - / - / - / - / - / D:LLDLL / B:UUUR |
+| 1-v3-10ptrfx | - / - / - / - / - / - / A:LLDDDDD / C:ULLU |
+| 1-v3-1th0oxq | - / - / - / - / - / - / C:RRRRR / A:LUUL |
+| 1-v3-mzhpc9 | - / - / - / - / - / - / B:UULLLL / E:RURR |
+| 1-v3-m5f8m0 | - / - / - / - / - / - / E:RRDDDDLD / E:DDLD |
+| 1-v3-15doh2d | - / - / - / - / - / - / D:UUULLLU / E:RRDR |
+| 1-v3-1vk4rqk | - / - / - / - / - / - / B:RDDDR / B:DDDR |
+| 1-v3-1pdne7k | - / - / - / - / - / - / F:DDRRRRD / A:LDDL |
+| 1-v3-9fxgrs | - / - / - / - / - / - / - / F:DDDL |
+| 1-v3-7nnj2r | - / - / - / - / - / - / B:LLDDDDL / C:ULLU |
+| 2-v3-1ayjfca | - / - / - / - / - / - / - / B:UULLU / G:UURURR |
+| 2-v3-1kddx3o | - / - / - / - / - / - / A:RRRDRDDDLD / C:URRDRR / F:UUUU |
+| 2-v3-1ympz06 | - / - / - / - / - / - / A:UURRRRR / B:LLLUL / H:DDDR |
+| 2-v3-10ddb0w | - / - / - / - / - / - / - / B:LDDDL / D:LLU |
+| 2-v3-8iq2bw | - / - / - / - / - / - / - / F:RRUUURU / B:DDDRRD |
+| 2-v3-18yvt5l | - / - / - / - / - / - / C:UULLU / D:RUUUURU / D:UUUUU |
+| 2-v3-1cd0xev | - / - / - / - / - / - / C:URURUULU / D:DRRRRR / I:DDDDRD |
+| 2-v3-r07wi2 | - / - / - / - / - / - / D:DDDLD / A:DDDLLLUUULL / A:LLLLL |
+| 2-v3-gxz13d | - / - / - / - / - / - / D:DLLLLD / H:RRRRDDDDLLD / H:LDDDDD |
+| 2-v3-1bqnkww | - / - / - / - / - / - / - / - / E:DLDDDD |
 | 3-v3-1dvos8a | - / - / - / - / - / - / D:UULLUUU / E:ULLLULL / H:LLDDDDDL |
 | 3-v3-p74ybj | - / - / - / - / - / - / D:RDDDDLD / - / F:DLLLLUUULU |
 | 3-v3-1c3k86i | - / - / - / - / - / - / - / C:ULLLLDL / B:UUUR |

@@ -4,8 +4,8 @@ Each row covers ten layouts. The first four columns count distinct other control
 
 | Level | Exit 1 | Exit 2 | Exit 3 | Exit 4 | First swipes | Winning swipes | Short opening | Long opening |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1-2 | 1-2 | 1 | 1 | 5-8 | 64-88 | 1-v3-rqbiyg | 1-v3-1a368zt |
-| 2 | 3-4 | 3 | 2 | 1-2 | 7-9 | 76-94 | 2-v3-ljxa0 | 2-v3-gg15v |
+| 1 | 1 | 1 | 1 | 1 | 5 | 49-62 | 1-v3-15doh2d | 1-v3-1kughyw |
+| 2 | 3 | 3 | 2 | 1 | 7-9 | 65-76 | 2-v3-1cd0xev | 2-v3-1ympz06 |
 | 3 | 3 | 3 | 2 | 2 | 8-10 | 69-100 | 3-v3-1qvjf0i | 3-v3-p74ybj |
 | 4 | 3 | 3 | 3 | 2 | 9-11 | 82-117 | 4-v3-sohoxx | 4-v3-tlcv08 |
 | 5 | 3 | 3 | 3 | 2 | 10-11 | 76-113 | 5-v3-ir8uy | 5-v3-1htdffa |
@@ -41,8 +41,8 @@ Replay the given number of swipes in the atlas. Each example uses the piece lett
 
 | Layout | Next exit | After swipe | Detour |
 |---|---|---|---|
-| 1-v3-rqbiyg | 3 | 19 | AR blocks EL. Recover with AL |
-| 2-v3-ljxa0 | 3 | 22 | EU blocks AR. Recover with ED |
+| 1-v3-15doh2d | 3 | 13 | AD blocks ER. Recover with AU |
+| 2-v3-1cd0xev | 3 | 16 | EU blocks BR. Recover with ED |
 | 3-v3-1qvjf0i | 3 | 22 | AL blocks HU. Recover with AR |
 | 4-v3-sohoxx | 3 | 20 | BD blocks CU. Recover with BU |
 | 5-v3-ir8uy | 3 | 24 | JU blocks HL. Recover with JD |

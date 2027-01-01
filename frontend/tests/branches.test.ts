@@ -10,12 +10,17 @@ import { shiftGate } from "../src/game/puzzles/generate";
 import { verifySustained } from "../src/game/puzzles/branches";
 import { profile } from "../src/game/puzzles/profiles";
 import { type Candidate } from "../src/game/puzzles/verify";
-const item = JSON.parse(readFileSync("public/puzzles/1.json", "utf8"))[0];
+// This counterexample depends on the original track geometry and its
+// retained hints. A different campaign starter has different branches.
+const item = JSON.parse(
+  readFileSync("tests/fixtures/retired-starter.json", "utf8"),
+);
+const hints: string = JSON.parse(
+  readFileSync("public/puzzles/hints-1.json", "utf8"),
+)[item.id];
 const sample: Candidate = {
   ...item,
-  route: JSON.parse(readFileSync("tests/fixtures/pool-routes.json", "utf8"))[
-    item.id
-  ],
+  route: hints.match(/../g)!.map(([id, d]) => ({ id, d, n: 1 })),
 };
 it("rejects an alternate third removal despite a winning reference path", () => {
   expect(auditBranches(sample)[2].required).toHaveLength(1);

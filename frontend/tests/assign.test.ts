@@ -121,3 +121,30 @@ it("retains a verified pre-wall assignment, active run and personal best", () =>
   expect(result.run?.layoutId).toBe(previous.id);
   expect(result.swipeBest![3]).toBe(147);
 });
+
+import retiredStarter from "./fixtures/retired-starter.json";
+it("keeps an active retired starter until a fresh session, preserving unlocks", () => {
+  const old = retiredStarter as import("../src/game/puzzles/model").Layout;
+  const p = prepare(
+    {
+      ...empty,
+      layouts: { 0: old },
+      best: { 0: 77 },
+      swipeBest: { 0: 77 },
+      recordIds: { 0: old.id },
+      run: {
+        level: 0,
+        layoutId: old.id,
+        revision: 3,
+        moves: [{ id: old.board.P[0].id, d: "R", n: 1 }],
+      },
+    },
+    33,
+  );
+  expect(p.run?.layoutId).toBe(old.id);
+  expect(p.swipeBest[0]).toBe(77);
+  const fresh = prepare({ ...p, run: undefined });
+  expect(fresh.layouts![0].id).not.toBe(old.id);
+  expect(fresh.best[0]).toBe(77);
+  expect(fresh.swipeBest[0]).toBeUndefined();
+});

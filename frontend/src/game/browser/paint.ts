@@ -1,4 +1,4 @@
-import { emblems, drawMark, iconCenter } from "./icons";
+import { drawMark, iconCenter } from "./icons";
 import { Board, Piece, dirs } from "../engine";
 export type Preview = { id: string; x: number; y: number };
 export const colors: Record<string, string> = {
@@ -71,7 +71,7 @@ export function contour(cells: number[][]) {
     corners.forEach(([x, y], i) => {
       const [a, b] = corners[(i + 1) % corners.length],
         [u, v] = corners[(i + corners.length - 1) % corners.length];
-      const r = 16,
+      const r = 21,
         X = x + Math.sign(u - x) * r,
         Y = y + Math.sign(v - y) * r;
       if (i === 0) path.moveTo(X, Y);
@@ -119,14 +119,27 @@ export function paint(
     c.fillStyle = color;
     c.fillText(s, x, y);
   }
-  if (!ghost)
+  // An inset playfield with one quiet seam per cell. Fixed wood plugs
+  // stay visually distinct from the movable graphite obstacles.
+  if (!ghost) {
+    box(-2, -2, size + 4, size + 4, 11, "#71422d");
     for (let y = 0; y < n; y++)
       for (let x = 0; x < n; x++) {
-        if (l.walls.includes(y * n + x)) continue;
-        box(x * 100, y * 100, 101, 101, 0, "#926542");
-        box(x * 100 + 1, y * 100 + 2, 97, 96, 5, "#b98558");
-        box(x * 100 + 2, y * 100 + 5, 96, 92, 4, "#c59262");
+        const u = x * 100,
+          v = y * 100;
+        if (l.walls.includes(y * n + x)) {
+          box(u + 1, v + 2, 98, 97, 10, "#965935");
+          box(u + 1, v, 98, 93, 10, "#efbe82");
+          box(u + 4, v + 2, 92, 5, 2, "#ffdda2");
+          for (const k of [21, 38, 61, 78])
+            box(u + 9, v + k, 82, 2, 1, "#b7723a31");
+          continue;
+        }
+        box(u + 1, v + 1, 98, 98, 5, (x + y) % 2 ? "#a46c48" : "#a9714c");
+        box(u + 2, v + 2, 96, y === 0 ? 10 : 4, 2, "#572b221e");
+        box(u + 3, v + 96, 94, 2, 1, "#f9c9913d");
       }
+  }
   function stripes(x: number, y: number, w: number, h: number) {
     c.save();
     c.beginPath();
@@ -150,26 +163,22 @@ export function paint(
         y = dy < 0 ? -45 : dy ? size : s,
         w = dx ? 45 : g.len * 100 - 2,
         h = dy ? 45 : g.len * 100 - 2;
-      box(x - 2, y - 2, w + 4, h + 4, 13, "#56301f");
-      box(x, y, w, h, 12, colors[g.color]);
-      if (g.stripe) stripes(x, y, w, h);
-      drawMark(c, emblems[g.color], x + w / 2, y + h / 2, 36);
-      for (const sign of [-1, 1]) {
-        c.save();
-        c.translate(
-          x + w / 2 + sign * (dx ? 0 : w * 0.32),
-          y + h / 2 + sign * (dy ? 0 : h * 0.32),
-        );
-        c.rotate(Math.atan2(dy, dx));
-        c.beginPath();
-        c.moveTo(-6, -10);
-        c.lineTo(5, 0);
-        c.lineTo(-6, 10);
-        c.strokeStyle = "#462638";
-        c.lineWidth = 4;
-        c.stroke();
-        c.restore();
-      }
+      // Rotate the local slot so its open edge always faces the puzzle.
+      c.save();
+      c.translate(x + w / 2, y + h / 2);
+      c.rotate(Math.atan2(dy, dx) + Math.PI / 2);
+      const length = dx ? h : w,
+        left = -length / 2;
+      box(left - 1, -24, length + 2, 48, 13, "#83472d");
+      box(left + 1, -22, length - 2, 45, 11, shade(colors[g.color], -52));
+      box(left + 2, -21, length - 4, 38, 10, colors[g.color]);
+      c.beginPath();
+      c.roundRect(left + 2, -21, length - 4, 38, 10);
+      c.clip();
+      if (g.stripe) stripes(left, -21, length, 38);
+      box(left + 8, -19, length - 16, 4, 2, "#ffffff70");
+      box(left + 9, 6, length - 18, 6, 3, "#37193042");
+      c.restore();
     }
   const linked = b.find((t) => t.id === drag?.id)?.link;
   for (const p of b) {
@@ -189,15 +198,17 @@ export function paint(
     c.fill(path);
     c.shadowColor = "transparent";
     c.clip(path);
-    c.translate(0, -8);
+    c.translate(0, -7);
     const grad = c.createLinearGradient(0, top, 0, bottom);
-    grad.addColorStop(0, shade(base, 65));
+    grad.addColorStop(0, shade(base, 76));
+    grad.addColorStop(0.11, shade(base, 39));
     grad.addColorStop(0.34, shade(base, 12));
-    grad.addColorStop(1, base);
+    grad.addColorStop(0.78, base);
+    grad.addColorStop(1, shade(base, -14));
     c.fillStyle = grad;
     c.fill(path);
-    c.lineWidth = 6;
-    c.strokeStyle = "#ffffff55";
+    c.lineWidth = 5;
+    c.strokeStyle = "#ffffff66";
     c.stroke(path);
     if (p.stripe) stripes(0, 0, size, size);
     if (p.ice) {
@@ -207,73 +218,95 @@ export function paint(
       c.lineWidth = 14;
       c.stroke(path);
     }
-    const row = Math.min(...ys),
-      col = Math.min(...xs);
+    // Center rule badges on solid cells, including irregular elbows.
     const [x, y] = iconCenter(p.cells);
-    const wideSquare =
-      p.cells.length === 4 && new Set(xs).size === 2 && new Set(ys).size === 2;
-    c.save();
-    if (wideSquare) {
-      c.translate(x, y);
-      c.scale(1.6, 1.6);
-      c.translate(-x, -y);
-    }
-    const status = p.lock ? "lock" : p.ice ? "ice" : p.key ? "key" : "";
+    const status = p.lock ? "lock" : p.ice ? "ice" : p.key ? "key" : undefined;
     const count = p.lock || p.ice;
-    const sub = !!(status || p.inner);
-    const side = !!(p.link || p.bomb);
-    const cy = y + (sub ? -12 : 4);
-    drawMark(c, emblems[p.color], x, cy, side ? 37 : sub ? 43 : 55);
-    if (sub) {
-      const width = (status ? (count ? 50 : 32) : 0) + (p.inner ? 32 : 0);
-      let left = x - width / 2;
-      if (status) {
-        box(left, y + 12, count ? 50 : 32, 32, 10, "#fffaf0");
-        drawMark(c, status, left + 16, y + 28, 25, true);
-        if (count) label(String(count), left + 38, y + 28, 24, "#26203f");
-        left += count ? 50 : 32;
-      }
-      if (p.inner) {
-        box(left, y + 12, 32, 32, 8, colors[p.inner]);
-        drawMark(c, emblems[p.inner], left + 16, y + 28, 26);
-      }
-    }
-    if (p.link) {
-      box(x - 46, cy - 13, 26, 26, 9, "#fffaf0");
-      drawMark(c, "link", x - 33, cy, 21, true);
-    }
-    if (p.bomb) {
-      box(x + 20, cy - 13, 26, 26, 9, "#952441");
-      drawMark(c, "bomb", x + 33, cy, 21, true);
-    }
-    c.restore();
-    if (p.axis) {
-      const hor = p.axis === "H";
-      for (const s of [-1, 1]) {
-        const coord = hor ? xs : ys;
-        c.save();
+    const badges = [
+      status,
+      p.link ? "link" : null,
+      p.inner ? "inner" : null,
+      p.bomb ? "bomb" : null,
+    ].filter(Boolean) as string[];
+    // Spread simultaneous rules across the piece. A one-cell linked
+    // half can carry a lock and timer too, so stack overflow vertically.
+    const slots = badges.length + Number(!!p.axis);
+    const square =
+      new Set(xs).size === 2 && new Set(ys).size === 2 && p.cells.length === 4;
+    for (const [i, name] of badges.entries()) {
+      const number = name === status ? count : undefined;
+      const width = number ? 77 : 52;
+      const cell = Math.min(i, p.cells.length - 1);
+      const [u, v] = p.cells[cell];
+      const extra = slots - p.cells.length;
+      const stack = extra > 0 && cell === p.cells.length - 1;
+      const offset = stack ? (i === cell ? -20 : 20) : 0;
+      const side = stack && extra === 2 && i !== cell;
+      const scale = side
+        ? 0.7
+        : stack
+          ? 0.75
+          : square && slots === 1
+            ? 1.35
+            : 1;
+      c.save();
+      if (slots === 1) c.translate(x, y + 4);
+      else
         c.translate(
-          hor
-            ? s < 0
-              ? Math.min(...coord) * 100 + 23
-              : Math.max(...coord) * 100 + 77
-            : col * 100 + 50,
-          hor ? row * 100 + 52 : s < 0 ? top + 28 : bottom - 21,
+          u * 100 + 50 + (side ? (i === cell + 1 ? -20 : 20) : 0),
+          v * 100 + 54 + offset,
         );
-        c.rotate((hor ? 0 : Math.PI / 2) + (s < 0 ? Math.PI : 0));
-        c.beginPath();
-        c.moveTo(-5, -12);
-        c.lineTo(6, 0);
-        c.lineTo(-5, 12);
-        c.lineJoin = "round";
-        c.strokeStyle = "#302844";
-        c.lineWidth = 12;
-        c.stroke();
-        c.strokeStyle = "white";
-        c.lineWidth = 6;
-        c.stroke();
-        c.restore();
+      c.scale(scale, scale);
+      const left = -width / 2;
+      const ink =
+        name === "key"
+          ? "#ffda55"
+          : name === "ice"
+            ? "#a9f3ff"
+            : name === "lock"
+              ? "#ffe2a4"
+              : "#fffaf0";
+      box(left - 2, -27, width + 4, 55, 21, "#fff6dfbb");
+      box(
+        left,
+        -25,
+        width,
+        51,
+        19,
+        name === "bomb" ? "#932340" : name === "ice" ? "#154870" : "#282542",
+      );
+      if (name === "inner") {
+        box(left + 7, -18, 38, 37, 10, "#fffdf4");
+        box(left + 10, -15, 32, 31, 8, colors[p.inner!]);
+      } else {
+        drawMark(c, name, left + 25, 0, 35, ink);
+        if (number) label(String(number), left + 56, 1, 33, "white");
       }
+
+      c.restore();
+    }
+    if (p.axis) {
+      // One complete rail survives even on an L or a narrow upright bar.
+      const anchor = p.cells.at(-1)!;
+      c.save();
+      if (badges.length)
+        c.translate(anchor[0] * 100 + 50, anchor[1] * 100 + 54);
+      else c.translate(x, y + 4);
+      if (p.axis === "V") c.rotate(Math.PI / 2);
+      box(-38, -18, 76, 36, 18, "#221d3bd9");
+      c.beginPath();
+      c.moveTo(-25, 0);
+      c.lineTo(25, 0);
+      for (const s of [-1, 1]) {
+        c.moveTo(s * 16, -9);
+        c.lineTo(s * 25, 0);
+        c.lineTo(s * 16, 9);
+      }
+      c.lineWidth = 5;
+      c.lineCap = c.lineJoin = "round";
+      c.strokeStyle = "#fffdf4";
+      c.stroke();
+      c.restore();
     }
     c.restore();
   }
